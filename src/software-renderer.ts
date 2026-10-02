@@ -39,7 +39,7 @@ export class SoftwareRenderer {
             depth: number;
             points: number[];
             color: string;
-            wire: boolean;
+            inspection: boolean;
         }[] = [];
         scene.traverse(object => {
             if (!(object instanceof THREE.Mesh) || !object.visible)
@@ -79,7 +79,7 @@ export class SoftwareRenderer {
                 c.applyMatrix4(view);
                 if ([a.z, b.z, c.z].some(z => z < -1 || z > 1))
                     continue;
-                faces.push({ depth: (a.z + b.z + c.z) / 3, points: [(a.x + 1) * this.width / 2, (1 - a.y) * this.height / 2, (b.x + 1) * this.width / 2, (1 - b.y) * this.height / 2, (c.x + 1) * this.width / 2, (1 - c.y) * this.height / 2], color: css, wire: material.wireframe });
+                faces.push({ depth: (a.z + b.z + c.z) / 3, points: [(a.x + 1) * this.width / 2, (1 - a.y) * this.height / 2, (b.x + 1) * this.width / 2, (1 - b.y) * this.height / 2, (c.x + 1) * this.width / 2, (1 - c.y) * this.height / 2], color: css, inspection: material.userData.inspection?.value === 1 });
             }
         });
         faces.sort((a, b) => b.depth - a.depth);
@@ -90,14 +90,18 @@ export class SoftwareRenderer {
             context.lineTo(p[2], p[3]);
             context.lineTo(p[4], p[5]);
             context.closePath();
-            if (face.wire) {
-                context.strokeStyle = face.color;
-                context.lineWidth = .6;
+            context.fillStyle = face.color;
+            context.fill();
+            if (face.inspection) {
+                // Each edge occupies its own triangle: no overlapping duplicate strokes.
+                context.save();
+                context.clip();
+                context.strokeStyle = '#ecd5ad';
+                context.lineWidth = 1.4;
                 context.stroke();
+                context.restore();
             }
             else {
-                context.fillStyle = face.color;
-                context.fill();
                 context.strokeStyle = face.color;
                 context.lineWidth = .35;
                 context.stroke();

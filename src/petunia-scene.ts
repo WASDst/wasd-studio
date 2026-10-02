@@ -60,18 +60,18 @@ export function mountPetunia(world: HTMLElement, initialEffects: Effects) {
     let previousTime = 0;
     let activeTime = 0;
     let wire = false;
-    const canAnimate = () => !disposed && !lost && !document.hidden && visible && effects === 'full' && !userPaused;
+    const canAnimate = () => !disposed && !lost && !document.hidden && visible && effects === 'full' && !userPaused && !wire;
     const render = () => {
         if (!disposed && !lost && !document.hidden && visible)
             renderer.render(scene, camera);
     };
     const updateStatus = () => {
-        const still = effects !== 'full' || userPaused;
+        const still = effects !== 'full' || userPaused || wire;
         status.textContent = still ? copy.still : copy.live;
         pause.setAttribute('aria-pressed', String(userPaused));
         pause.setAttribute('aria-label', userPaused ? copy.play : copy.pause);
         pauseIcon.textContent = userPaused ? '▷' : 'Ⅱ';
-        pause.disabled = effects !== 'full';
+        pause.disabled = effects !== 'full' || wire;
         hero.classList.toggle('scene-paused', still);
     };
     function tick(time: number) {
@@ -104,6 +104,10 @@ export function mountPetunia(world: HTMLElement, initialEffects: Effects) {
             world.style.setProperty('--parallax-y', '0px');
             petunia.plant.rotation.z = 0;
             petunia.plant.rotation.y = targetAngle;
+            if (wire) {
+                camera.position.set(3.1, 3.8, 7.3);
+                camera.lookAt(0, 1.61, 0);
+            }
         }
         updateStatus();
         render();
@@ -117,8 +121,8 @@ export function mountPetunia(world: HTMLElement, initialEffects: Effects) {
         const imageWidth = 1600 * scale;
         const imageHeight = 1000 * scale;
         const mobile = matchMedia('(max-width:900px)').matches;
-        const canvasWidth = mobile ? Math.min(width * .94, 440) : imageWidth * .34;
-        const canvasHeight = mobile ? 355 : imageHeight * .4;
+        const canvasWidth = (mobile ? Math.min(width * .94, 440) : imageWidth * .34) * .7;
+        const canvasHeight = (mobile ? 355 : imageHeight * .4) * .7;
         const plinthX = mobile ? width * .57 : (width - imageWidth) / 2 + imageWidth * .57;
         const plinthY = mobile ? height * .495 : (height - imageHeight) / 2 + imageHeight * .495;
         stage.style.width = `${canvasWidth}px`;
@@ -190,6 +194,7 @@ export function mountPetunia(world: HTMLElement, initialEffects: Effects) {
                         wire = !wire;
                         petunia.setWire(wire);
                         button.setAttribute('aria-pressed', String(wire));
+                        sync();
                         break;
                     case 'reset':
                         targetAngle = -.18;
