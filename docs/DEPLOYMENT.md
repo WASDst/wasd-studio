@@ -21,7 +21,7 @@ Framework Other; Node 24; build `npm run build`; output `dist`; instalação `np
 
 ## Checklist de publicação da revisão
 
-1. Confirmar gates do commit: formato, lint, TypeScript, 14 testes e build.
+1. Confirmar gates do commit: formato, lint, TypeScript, 15 testes e build.
 2. Publicar Preview no projeto `wasd-studio`, conferindo SHA e assets/chunks/fontes locais.
 3. Confirmar home EN/PT, navegação, project pages e 404.
 4. Confirmar cores, giro, malha, pausa, Full/Reduced/Off e alternativas de renderização. Medir GPU/WebGL em um navegador que disponibilize o contexto.
@@ -36,8 +36,10 @@ Framework Other; Node 24; build `npm run build`; output `dist`; instalação `np
 - PR de revisão: https://github.com/raillen/wasd-studio/pull/1.
 - GitHub Actions do commit concluído com sucesso: run `36947074588`.
 - Os 27 blobs do commit foram conferidos contra os hashes dos arquivos locais.
-- O merge na `main` foi rejeitado pela revisão automática de aprovação por exigir autorização explícita para uma alteração que pode afetar produção. O PR permanece aberto; não foi aplicado um caminho alternativo para mover a `main`.
+- A primeira tentativa de merge foi rejeitada pela revisão automática de aprovação. Após autorização explícita do usuário, o PR #1 foi integrado à `main`, commit `5d92c64cc4abee652f0cb8093a27cc7df7353594`.
 - O conector retornou novamente `Tool deploy_to_vercel not found`. A CLI oficial 62.1.0 informou que deployments temporários não estavam disponíveis nesta tentativa e exigiu login; nenhuma autenticação foi concluída.
 - A última consulta à Vercel ainda mostrou somente o deployment original. Não há novo deployment confirmado.
 
-**Estado desta revisão:** implementação, validação local e envio ao GitHub concluídos. Integração à `main` e publicação na URL de produção pendentes de autorização/autenticação. A prévia visual corresponde ao build local validado.
+**Publicação:** o usuário assumiu o deploy na Vercel. Alterações são integradas ao repositório após validação; não declarar a produção atualizada sem evidência de deployment novo. A prévia visual corresponde ao build local validado.
+
+A correção seguinte reduz a flor em 30% e substitui wireframe de linhas por topologia antialias na superfície, com movimento automático suspenso durante inspeção. O build de correção passou em `npm run verify` com 15 testes.

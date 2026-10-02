@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { createWireInspection, inspectionGeometry } from './wire-inspection.ts';
 export type FlowerColor = 'violet' | 'rose' | 'ivory';
 export const flowerPalette: Record<FlowerColor, readonly [
     string,
@@ -42,7 +43,7 @@ export function petuniaCorolla(palette: FlowerColor = 'violet') {
     geometry.computeVertexNormals();
     const faceted = geometry.toNonIndexed();
     geometry.dispose();
-    return faceted;
+    return inspectionGeometry(faceted);
 }
 function leafGeometry() {
     const geometry = new THREE.BufferGeometry();
@@ -77,7 +78,8 @@ export function createPetunia() {
     const leafMaterial = material({ color: '#588a42', side: THREE.DoubleSide });
     const petals = material({ vertexColors: true, side: THREE.DoubleSide, roughness: .7 });
     const pollenMaterial = material({ color: '#ffe0a1', emissive: '#875414', emissiveIntensity: .2 });
-    const pot = new THREE.Mesh(new THREE.CylinderGeometry(.59, .38, .68, 10, 1), clay);
+    const inspection = createWireInspection([petals, leafMaterial, clay]);
+    const pot = new THREE.Mesh(inspectionGeometry(new THREE.CylinderGeometry(.59, .38, .68, 10, 1)), clay);
     pot.position.y = .36;
     plant.add(pot);
     const rim = new THREE.Mesh(new THREE.CylinderGeometry(.62, .6, .1, 10, 1, true), brass);
@@ -124,7 +126,7 @@ export function createPetunia() {
     });
     for (let i = 0; i < 12; i++) {
         const angle = i * 2.4;
-        const leaf = new THREE.Mesh(leafGeometry(), leafMaterial);
+        const leaf = new THREE.Mesh(inspectionGeometry(leafGeometry()), leafMaterial);
         const height = .72 + i % 5 * .21;
         leaf.position.set(Math.cos(angle) * .09, height, Math.sin(angle) * .09);
         leaf.rotation.set(.65 + i % 3 * .25, angle, i % 2 ? -.88 : .88);
@@ -145,7 +147,7 @@ export function createPetunia() {
         setColor(color: FlowerColor) {
             blooms.forEach(bloom => { const old = bloom.geometry; bloom.geometry = petuniaCorolla(color); old.dispose(); });
         },
-        setWire(wire: boolean) { petals.wireframe = wire; leafMaterial.wireframe = wire; clay.wireframe = wire; },
+        setWire(wire: boolean) { inspection.setEnabled(wire); },
         dispose() {
             root.traverse(child => {
                 if (child instanceof THREE.Mesh)
