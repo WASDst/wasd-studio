@@ -29,4 +29,15 @@ Framework Other; Node 24; build `npm run build`; output `dist`; instalação `np
 6. Promover a revisão validada e verificar a URL pública. Registrar SHA, deployment ID e data aqui.
 7. Domínio e analytics permanecem tarefas independentes de administração; não inventar registros DNS ou habilitação de telemetria.
 
-**Estado desta revisão:** validação local concluída; envio e novo deployment serão confirmados separadamente por evidência do serviço.
+## Registro de entrega — 2026-10-02 UTC
+
+- Revisão salva na branch `codex/guild-redesign-20261002` do repositório oficial.
+- Commit do redesenho: `47222bf1855a2e747235e3703c10cd4f51aac054`.
+- PR de revisão: https://github.com/raillen/wasd-studio/pull/1.
+- GitHub Actions do commit concluído com sucesso: run `36947074588`.
+- Os 27 blobs do commit foram conferidos contra os hashes dos arquivos locais.
+- O merge na `main` foi rejeitado pela revisão automática de aprovação por exigir autorização explícita para uma alteração que pode afetar produção. O PR permanece aberto; não foi aplicado um caminho alternativo para mover a `main`.
+- O conector retornou novamente `Tool deploy_to_vercel not found`. A CLI oficial 62.1.0 informou que deployments temporários não estavam disponíveis nesta tentativa e exigiu login; nenhuma autenticação foi concluída.
+- A última consulta à Vercel ainda mostrou somente o deployment original. Não há novo deployment confirmado.
+
+**Estado desta revisão:** implementação, validação local e envio ao GitHub concluídos. Integração à `main` e publicação na URL de produção pendentes de autorização/autenticação. A prévia visual corresponde ao build local validado.
