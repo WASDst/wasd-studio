@@ -6,16 +6,27 @@
 
 | Recurso | Medido |
 | --- | ---: |
-| JS inicial, incluindo imports estáticos e theme | 14.165 bytes gzip |
-| Chunk 3D carregado sob demanda | 144.707 bytes gzip |
-| CSS total | 13.862 bytes gzip |
-| HTML home EN | 4.785 bytes gzip |
-| Cenário desktop WebP | 171.150 bytes |
-| Cenário mobile WebP | 84.928 bytes |
+| JS inicial, incluindo imports estáticos e theme | 14.248 bytes gzip |
+| Chunk 3D carregado sob demanda | 146.430 bytes gzip |
+| CSS total | 15.246 bytes gzip |
+| HTML home EN | 5.352 bytes gzip |
+| Fundo desktop e dois artesãos WebP | 138.364 bytes |
+| Fundo mobile e dois artesãos WebP | 89.382 bytes |
 
 Valores de payload de build; não representam LCP/CLS/INP ou experiência de campo.
 
-## Navegador local
+## Revisão da hero híbrida — 02/10/2026
+
+- A home permanece ilustrada, com a flor e poucos detalhes em 3D. O experimento de sala totalmente modelada não integra esta revisão.
+- EN em 1363 px: ações terminam em y=624 e bancadas começam em y=722. Em 1783 × 913, a hero cresce conforme o texto; ações terminam em y=688 e bancadas começam em y=783, sem sobreposição. Em 1024 px, o intervalo continua superior a 110 px.
+- Iframes de 320/360/390 px confirmaram body e scrollWidth iguais (305/345/375 px úteis). Os sete controles cabem em uma linha, sem textos visíveis; rótulos e títulos continuam localizados.
+- A etiqueta Petunia3D ficou acima das cabeças no desktop e em y=660 no celular. O recorte móvel foi refeito após detectar sobreposição na posição anterior.
+- Fundo e artesãos transparentes têm movimentos independentes. Arraste real confirmou deslocamentos distintos: fundo −2,56 px, artesão esquerdo −3,42 px e direito −4,27 px no mesmo instante.
+- Rosa/Marfim, giro, pausa e malha responderam na UI. Reduced oculta as partículas, neutraliza o parallax e desabilita a pausa contínua. Os marcadores e handlers do portal/telescópio foram removidos.
+- `npm run verify` passou: formatação, lint, TypeScript, 15 testes e build de 10 rotas. O orçamento de imagem agora cobre o fundo atual e ambos os artesãos, em vez de apenas as imagens antigas.
+- Nenhum erro da aplicação apareceu na revisão. O navegador remoto usa o renderer Canvas; WebGL2 não foi verificado nesta sessão.
+
+## Histórico de revisão no navegador
 
 - Desktop: composição, flor sobre a bancada, texto e links legíveis, sem overflow horizontal.
 - 390 e 320 px: árvore responsiva e medidas de body iguais à largura disponível; não há scroll horizontal. O menu e a flor foram reposicionados após QA.

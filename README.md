@@ -38,7 +38,7 @@ npm run verify
 - `scripts/serve.mjs`: servidor de desenvolvimento; não faz parte do runtime publicado.
 - `tests/`: regras de conteúdo, entidades, geometria, i18n, rotas, segurança e budgets.
 
-Todos os documentos essenciais existem em HTML antes de executar JavaScript. Os módulos JS do navegador são gerados por TypeScript. A home combina um cenário ilustrado com uma flor 3D real. As demonstrações de produto continuam em SVG. O bundle da flor é separado; as páginas internas não carregam Three.js. O render loop só roda quando a cena está visível, o documento está ativo e Effects está em Full: até 30 FPS com WebGL2 ou 15 FPS no fallback Canvas. Reduced renderiza poses estáticas e interações; Off inicial preserva a imagem sem solicitar o bundle 3D.
+Todos os documentos essenciais existem em HTML antes de executar JavaScript. Os módulos JS do navegador são gerados por TypeScript. A home combina uma oficina ilustrada, artesãos em camadas independentes e uma flor 3D real. As demonstrações de produto continuam em SVG. O bundle da flor é separado; as páginas internas não carregam Three.js. O render loop só roda quando a cena está visível, o documento está ativo e Effects está em Full: até 30 FPS com WebGL2 ou 12 FPS no fallback Canvas. Reduced renderiza poses estáticas e interações; Off inicial preserva a ilustração sem solicitar o bundle 3D.
 
 ## Por que SSG em TypeScript
 
@@ -68,7 +68,7 @@ HTML semântico, skip link, foco visível, dialog nativo com retorno de foco, ta
 
 ## Performance
 
-Budgets de CI: JS inicial <35 KB gzip, chunk 3D adicional <190 KB gzip, CSS <25 KB gzip e HTML da home <25 KB gzip. O cenário WebP tem 171 KB no desktop e 85 KB no mobile. Fonte local, DPR limitado, sem vídeo, sem postprocessing ou sombras dinâmicas, parallax de poucos pixels e pausa automática fora da tela. Tamanhos explícitos e posições estáveis reduzem alterações de layout.
+Budgets de CI: JS inicial <35 KB gzip, chunk 3D adicional <190 KB gzip, CSS <25 KB gzip e HTML da home <25 KB gzip. Fundo e artesãos somam 138 KB no desktop e 89 KB no mobile. Fonte local, DPR limitado, sem vídeo, sem postprocessing ou sombras dinâmicas, parallax por camadas e pausa automática fora da tela. O fluxo da hero reserva espaço próprio para textos, botões e bancadas.
 
 Dados de campo LCP/CLS/INP só podem ser declarados depois de publicar e medir tráfego real. As medições locais e limites estão em `docs/VALIDATION.md`.
 
