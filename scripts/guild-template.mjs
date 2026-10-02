@@ -6,7 +6,7 @@ export function guildHero(locale) {
   return `<section class="guild-hero" aria-labelledby="guild-title">
     <div class="guild-world" data-guild-world>
       <picture class="guild-backdrop"><source media="(max-width:900px)" srcset="/images/guild-workshop-mobile.webp"><img src="/images/guild-workshop.webp" width="1600" height="1000" alt="" fetchpriority="high" decoding="async"></picture>
-      <div class="guild-flower" data-flower-stage role="group" aria-label="Petunia3D"><img class="flower-fallback" src="/images/petunia-fallback.webp" width="900" height="1000" alt="${locale === 'en' ? 'A violet low-poly petunia on the guild workbench' : 'Uma petúnia violeta low-poly na bancada da guilda'}" decoding="async"><canvas class="flower-canvas" aria-hidden="true"></canvas></div>
+      <div class="guild-flower" data-flower-stage role="group" aria-label="${c.workshopLabel}"><canvas class="flower-canvas" aria-hidden="true"></canvas><button class="world-marker portal-marker" data-world-action="portal" aria-label="${c.portalAction}" aria-pressed="false" disabled><span aria-hidden="true">✧</span><small>${c.portalLabel}</small></button><button class="world-marker scope-marker" data-world-action="telescope" aria-label="${c.scopeAction}" aria-pressed="false" disabled><span aria-hidden="true">⌕</span><small>${c.scopeLabel}</small></button><button class="world-marker lamp-marker" data-world-action="lamp" aria-label="${c.lampAction}" aria-pressed="false" disabled><span aria-hidden="true">✦</span><small>${c.lampLabel}</small></button></div>
       <div class="guild-motes" aria-hidden="true">${Array.from({ length: 9 }, (_, i) => `<i style="--seed:${i};--dust-x:${37 + i * 6.1}%"></i>`).join('')}</div>
     </div>
     <div class="guild-shade" aria-hidden="true"></div>

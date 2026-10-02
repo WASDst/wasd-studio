@@ -14,5 +14,17 @@ body[data-page=home]>main{max-width:none;margin:0}.guild-hero{height:max(850px,1
 @media(prefers-reduced-motion:reduce){.guild-motes{display:none!important}.guild-backdrop img{transform:none!important;will-change:auto!important}.reveal-section{opacity:1!important;transform:none!important}*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media(max-width:900px){.header nav a:not(:first-child){display:none}.guild-hero{height:1490px}.guild-world{top:520px}.guild-shade{background:linear-gradient(180deg,#121716 0%,#121716 29%,#121716a3 33%,transparent 38%,transparent 58%,#121716aa 66%,#121716 72%)}.scene-hotspot{top:837px}.flower-tools{top:918px}}
 @media(max-width:380px){.header nav{display:none}.guild-copy h1{font-size:clamp(44px,14.8vw,55px)}}
-
-@media(max-width:900px){.header .command-trigger kbd{display:none}}
+.guild-flower{inset:0;width:100%;height:100%;z-index:2}
+.flower-canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.guild-hero[data-scene=ready] .guild-motes{display:none}
+.guild-hero.workshop-night .guild-backdrop img{filter:brightness(.52) saturate(.75) hue-rotate(14deg)}
+.world-marker{display:none;position:absolute;transform:translate(-50%,-50%);z-index:4;min-width:39px;height:39px;border:1px solid #f1d196a8;border-radius:50%;background:#18221dce;color:#ffe5aa;box-shadow:0 0 0 6px #f0bd5521,0 5px 20px #121b19a8;cursor:pointer;align-items:center;justify-content:center;transition:transform .25s,background .25s,box-shadow .25s}
+.scene-ready .world-marker{display:flex}.world-marker>span{font-size:22px;line-height:1}
+.world-marker small{position:absolute;top:calc(100% + 11px);left:50%;transform:translateX(-50%);background:#17201de8;border:1px solid #bda46b80;color:#f4dcaa;border-radius:3px;padding:5px 8px;font-family:var(--mono);font-size:9px;letter-spacing:.08em;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s}
+.world-marker:hover,.world-marker:focus-visible,.world-marker[aria-pressed=true]{background:#9a643d;box-shadow:0 0 0 8px #f0bd5533,0 5px 20px #121b19a8;transform:translate(-50%,-50%) scale(1.08)}
+.world-marker:hover small,.world-marker:focus-visible small,.world-marker[aria-pressed=true] small{opacity:1}
+.world-marker:focus-visible{outline:2px solid #fff1c5;outline-offset:7px}.world-marker:disabled{display:none}
+:root[data-effects=off] .guild-flower{visibility:hidden}
+@media(max-width:900px){.guild-flower{inset:0;width:100%;height:100%}.guild-backdrop img{object-position:80% center}.world-marker{min-width:33px;height:33px}.world-marker>span{font-size:19px}.world-marker small{font-size:8px}.scope-marker{display:none!important}}
+@media(prefers-reduced-motion:reduce){.world-marker,.world-marker small{transition:none}}
+@media(max-width:380px){.guild-backdrop img{object-position:75% center}}

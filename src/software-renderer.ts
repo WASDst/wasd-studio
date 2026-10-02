@@ -22,6 +22,10 @@ export class SoftwareRenderer {
         const context = this.context;
         context.setTransform(this.ratio, 0, 0, this.ratio, 0, 0);
         context.clearRect(0, 0, this.width, this.height);
+        if (scene.background instanceof THREE.Color) {
+            context.fillStyle = scene.background.getStyle();
+            context.fillRect(0, 0, this.width, this.height);
+        }
         scene.updateMatrixWorld(true);
         camera.updateMatrixWorld(true);
         const view = new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
@@ -44,6 +48,9 @@ export class SoftwareRenderer {
         scene.traverse(object => {
             if (!(object instanceof THREE.Mesh) || !object.visible)
                 return;
+            for (let ancestor = object.parent; ancestor; ancestor = ancestor.parent)
+                if (!ancestor.visible)
+                    return;
             const geometry = object.geometry as THREE.BufferGeometry;
             const material = object.material as THREE.MeshStandardMaterial;
             const positions = geometry.getAttribute('position');
