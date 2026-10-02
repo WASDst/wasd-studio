@@ -85,7 +85,7 @@ body[data-page=home]>main{max-width:none;margin:0}.guild-hero{height:max(850px,1
   .guild-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:10px;max-width:430px;margin:24px auto 0}
   .guild-actions .button,.guild-actions .guild-ghost{width:100%;min-height:50px;padding:13px 10px;font-size:12px;justify-content:center;gap:9px}
   .guild-actions .button.amber>span{font-size:22px}
-  .guild-world{grid-area:scene;position:relative;inset:auto;width:100%;height:var(--scene-height)}
+  .guild-world{grid-area:scene;position:relative;inset:auto;width:100%;height:var(--scene-height);overflow:hidden}
   .guild-shade{grid-area:scene;inset:0;background:linear-gradient(180deg,#131715 0%,#13171545 10%,transparent 23%,transparent 69%,#131715 100%)}
   .scene-hotspot{grid-area:scene;top:18%;right:20px;left:auto;margin:0}
   .flower-tools{grid-area:scene;top:auto;bottom:22px;left:12px;right:12px;max-width:calc(100% - 24px);margin:0 auto}
