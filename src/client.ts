@@ -5,6 +5,7 @@ import { LocalPresence, visitorCap, boundedVisitors, effectiveEffects } from './
 import type { Effects, Visitor } from './presence.ts';
 import { plantSvg, uvSvg } from './geometry.ts';
 import type { Workspace } from './geometry.ts';
+import { prepareGuildScene } from './scene-loader.ts';
 const locale: Locale = document.body.dataset.locale === 'pt-BR' ? 'pt-BR' : 'en';
 const c = t(locale);
 const $ = <T extends Element = HTMLElement>(selector: string): T | null => document.querySelector<T>(selector);
@@ -45,6 +46,7 @@ function setEffects(value: Effects) {
 function applyEffects() {
     const actual = effectiveEffects(preference, mediaQuery.matches);
     document.documentElement.dataset.effects = actual;
+    document.dispatchEvent(new CustomEvent('wasd:effects', { detail: actual }));
     if (effectsSelect)
         effectsSelect.value = actual;
     updatePresence();
@@ -349,3 +351,4 @@ if (safeZone) {
     document.addEventListener('visibilitychange', updatePresence);
 }
 applyEffects();
+prepareGuildScene();
