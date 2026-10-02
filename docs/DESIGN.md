@@ -4,7 +4,7 @@
 
 Uma oficina de criação de mundos, construída em pedra e madeira, com luz âmbar e uma petúnia violeta protagonista. A imagem fornecida pelo usuário orienta composição, materiais e atmosfera. A guilda apresenta WASD como estúdio de software e games; o destaque inicial continua sendo Petunia3D.
 
-A oficina é uma imagem otimizada. A petúnia central possui modelo 3D procedural, com corola de cinco lóbulos, caule, folhas e vaso, renderizado por Three.js/WebGL2 ou por projeção Canvas. A imagem de apoio aparece antes da inicialização e quando os efeitos estão desativados. Não há um dragão 3D na bancada. A tela do computador e os artefatos de ambientação são parte da ilustração, não screenshots dos produtos.
+A oficina combina um fundo otimizado com duas camadas transparentes de artesãos. A petúnia central possui modelo 3D procedural, com corola de cinco lóbulos, caule, folhas e vaso, renderizado por Three.js/WebGL2 ou por projeção Canvas. Pequenos estudos geométricos no monitor e na luminária completam a cena. O telescópio e o arco permanecem na ilustração, sem ações de clique. Os artefatos de ambientação não são screenshots dos produtos.
 
 ## Linguagem
 
@@ -13,6 +13,8 @@ A oficina é uma imagem otimizada. A petúnia central possui modelo 3D procedura
 - Bancadas funcionam como navegação real para os três produtos atuais, com maturidade preservada.
 - Cores, rotação e malha são ações explícitas. Movimento ambiente é lento, limitado e interrompido fora da tela. Sem áudio automático.
 - No mobile, a narrativa, a flor e os controles ocupam faixas separadas; o menu conserva apenas ações que cabem.
+- Texto, ações e bancadas usam linhas próprias no desktop, permitindo que a hero cresça com o conteúdo. Os controles usam apenas ícones e amostras de cor, com nomes acessíveis e títulos em EN/PT.
+- Fundo e artesãos têm deslocamentos distintos de parallax, com diferença máxima de oito pixels entre personagem e ambiente. Poeira âmbar, pontos violeta e pequenas estrelas substituem os marcadores de interação da sala.
 
 ## Assets e geração
 
@@ -20,12 +22,17 @@ Modo: ferramenta integrada image_gen. As imagens finais de produção foram codi
 
 | Asset final | Uso |
 | --- | --- |
-| `public/images/guild-workshop.webp` | Cenário desktop derivado da referência |
-| `public/images/guild-workshop-mobile.webp` | Versão reduzida do mesmo cenário |
+| `public/images/guild-workshop-layered.webp` | Oficina sem artesãos, derivada da imagem original |
+| `public/images/guild-workshop-layered-mobile.webp` | Fundo reduzido para celular |
+| `public/images/guild-artisan-left.webp` | Artesão da esquerda em camada transparente |
+| `public/images/guild-artisan-right.webp` | Artesão da direita em camada transparente |
+| `public/images/guild-workshop.webp` e `guild-workshop-mobile.webp` | Referência original preservada |
 | `public/images/petunia-fallback.webp` | Arte de apoio da flor e miniatura Petunia |
 | `public/images/photoshow-token.webp` | Miniatura de fotografias, sem texto |
 | `public/images/hummsuite-token.webp` | Miniatura de mídia, sem texto |
 | `public/fonts/manrope-latin-wght-normal.woff2` | Tipografia local |
+
+As camadas foram produzidas com edições da imagem original: um fundo com os personagens removidos e dois recortes transparentes, refinados para conservar pose, paleta e iluminação. Os recortes foram dimensionados e alinhados no mesmo canvas de 1586 × 992 pixels do fundo antes da conversão para WebP. A versão totalmente modelada em 3D não participa da home.
 
 ### Prompt do cenário
 

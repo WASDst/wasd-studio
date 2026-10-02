@@ -51,8 +51,9 @@ test('Budgets: initial JS under 35KB, deferred 3D under 190KB, CSS under 25KB gz
   assert.ok(deferred < 190000, `Deferred JS ${deferred} bytes`);
   assert.ok(gzipSync(await readFile('dist/styles.css')).length < 25000);
   assert.ok(gzipSync(await readFile('dist/en/index.html')).length < 25000);
-  assert.ok((await stat('dist/images/guild-workshop.webp')).size < 220000);
-  assert.ok((await stat('dist/images/guild-workshop-mobile.webp')).size < 110000);
+  const artisans = (await stat('dist/images/guild-artisan-left.webp')).size + (await stat('dist/images/guild-artisan-right.webp')).size;
+  assert.ok((await stat('dist/images/guild-workshop-layered.webp')).size + artisans < 220000);
+  assert.ok((await stat('dist/images/guild-workshop-layered-mobile.webp')).size + artisans < 110000);
 });
 test('Vercel redirects, security headers and JSON-LD hashes are configured', async () => {
   const config = JSON.parse(await readFile('vercel.json', 'utf8'));

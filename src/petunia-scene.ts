@@ -15,7 +15,6 @@ export function mountPetunia(world: HTMLElement, initialEffects: Effects) {
     if (hint)
         hint.textContent = copy.sceneHint;
     const controls = [...hero.querySelectorAll<HTMLButtonElement>('[data-flower-color], [data-flower-action]')];
-    const markers = [...stage.querySelectorAll<HTMLButtonElement>('[data-world-action]')];
     const pause = hero.querySelector<HTMLButtonElement>('[data-flower-action="pause"]')!;
     const pauseIcon = pause.querySelector<HTMLElement>('[data-pause-icon]')!;
     const context = canvas.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'low-power' });
@@ -52,10 +51,11 @@ export function mountPetunia(world: HTMLElement, initialEffects: Effects) {
     let targetAngle = -.18;
     let pointerX = 0;
     let pointerY = 0;
-    let drag: 'flower' | 'world' | null = null;
+    let dragging = false;
     let lastX = 0;
-    let orbit = 0;
-    let focus: 'room' | 'portal' | 'telescope' = 'room';
+    let imageX = 0;
+    let imageY = 0;
+    let artScale = 1;
     let frame = 0;
     let previousTime = 0;
     let activeTime = 0;
@@ -67,38 +67,36 @@ export function mountPetunia(world: HTMLElement, initialEffects: Effects) {
     const desired = new THREE.Vector3();
     const canAnimate = () => !disposed && !lost && !document.hidden && visible && effects === 'full' && !userPaused && !wire;
     function cameraPose(instant = false) {
+        const enabled = effects === 'full' && !mobile && matchMedia('(hover:hover) and (pointer:fine)').matches;
+        if (!enabled) {
+            imageX = 0;
+            imageY = 0;
+        }
+        else if (!userPaused && !wire) {
+            imageX += (pointerX - imageX) * (instant ? 1 : .08);
+            imageY += (pointerY - imageY) * (instant ? 1 : .08);
+        }
+        world.style.setProperty('--parallax-x', `${-imageX * 12}px`);
+        world.style.setProperty('--parallax-y', `${-imageY * 8}px`);
+        world.style.setProperty('--artisan-left-x', `${-imageX * 16}px`);
+        world.style.setProperty('--artisan-left-y', `${-imageY * 10}px`);
+        world.style.setProperty('--artisan-right-x', `${-imageX * 20}px`);
+        world.style.setProperty('--artisan-right-y', `${-imageY * 12}px`);
         desired.copy(base);
         target.copy(look);
-        desired.x += orbit * 85 + pointerX * (mobile ? 0 : 9);
-        desired.y -= pointerY * (mobile ? 0 : 7);
-        if (focus === 'portal') {
-            desired.x += 28;
-            desired.z -= 30;
-            target.x += 25;
-        }
-        else if (focus === 'telescope') {
-            desired.x += 18;
-            target.x += 15;
-        }
-        camera.position.lerp(desired, instant ? 1 : .075);
-        camera.userData.look ??= look.clone();
-        (camera.userData.look as THREE.Vector3).lerp(target, instant ? 1 : .075);
-        camera.lookAt(camera.userData.look as THREE.Vector3);
-    }
-    function positionMarkers() {
-        camera.updateMatrixWorld();
-        for (const marker of markers) {
-            const action = marker.dataset.worldAction as 'portal' | 'telescope' | 'lamp';
-            const point = workshop.anchors[action].clone().project(camera);
-            marker.style.left = `${(point.x + 1) * 50}%`;
-            marker.style.top = `${(1 - point.y) * 50}%`;
-        }
+        const shiftX = imageX * 14 / artScale;
+        const shiftY = -imageY * 9 / artScale;
+        desired.x += shiftX;
+        target.x += shiftX;
+        desired.y += shiftY;
+        target.y += shiftY;
+        camera.position.copy(desired);
+        camera.lookAt(target);
     }
     function render() {
         if (disposed || lost || document.hidden || !visible)
             return;
         renderer.render(scene, camera);
-        positionMarkers();
     }
     function updateStatus() {
         const still = effects !== 'full' || userPaused || wire;
@@ -106,10 +104,10 @@ export function mountPetunia(world: HTMLElement, initialEffects: Effects) {
         if (hint)
             hint.textContent = effects === 'off' ? copy.staticHint : copy.sceneHint;
         controls.forEach(button => { button.disabled = effects === 'off'; });
-        markers.forEach(button => { button.disabled = effects === 'off'; });
         pause.setAttribute('aria-pressed', String(userPaused));
         pause.setAttribute('aria-label', userPaused ? copy.play : copy.pause);
-        pauseIcon.textContent = userPaused ? '▷' : 'Ⅱ';
+        pause.title = userPaused ? copy.play : copy.pause;
+        pauseIcon.innerHTML = `<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${userPaused ? '<path d="m8 4 12 8-12 8Z"/>' : '<path d="M8 5v14M16 5v14"/>'}</svg>`;
         pause.disabled = effects !== 'full' || wire;
         hero.classList.toggle('scene-paused', still);
     }
@@ -151,18 +149,18 @@ export function mountPetunia(world: HTMLElement, initialEffects: Effects) {
         if (!width || !height)
             return;
         mobile = matchMedia('(max-width:900px)').matches;
-        workshop.setCompact(mobile, width <= 380);
         const scale = Math.max(width / 1600, height / 1000);
+        artScale = scale * 1.035;
         const imageWidth = 1600 * scale;
         const centerX = (width / 2 - (width - imageWidth) * (width <= 380 ? .75 : mobile ? .8 : .5)) / scale;
         base = new THREE.Vector3(centerX, 500, 1300);
         look = new THREE.Vector3(centerX, 500, 0);
         renderer.setPixelRatio(software ? 1 : Math.min(devicePixelRatio || 1, mobile ? 1.25 : 1.5));
         renderer.setSize(width, height, false);
-        camera.left = -width / (2 * scale);
-        camera.right = width / (2 * scale);
-        camera.top = height / (2 * scale);
-        camera.bottom = -height / (2 * scale);
+        camera.left = -width / (2 * artScale);
+        camera.right = width / (2 * artScale);
+        camera.top = height / (2 * artScale);
+        camera.bottom = -height / (2 * artScale);
         camera.updateProjectionMatrix();
         cameraPose(true);
         render();
@@ -175,40 +173,45 @@ export function mountPetunia(world: HTMLElement, initialEffects: Effects) {
     document.addEventListener('visibilitychange', visibility);
     const onEffects = (event: Event) => { effects = (event as CustomEvent<Effects>).detail; sync(); };
     document.addEventListener('wasd:effects', onEffects);
+    const flowerPoint = new THREE.Vector3();
+    const overFlower = (event: PointerEvent) => {
+        const bounds = canvas.getBoundingClientRect();
+        flowerPoint.copy(workshop.anchors.flower).project(camera);
+        const flowerX = bounds.left + (flowerPoint.x + 1) * bounds.width / 2;
+        const flowerY = bounds.top + (1 - flowerPoint.y) * bounds.height / 2;
+        return Math.hypot(event.clientX - flowerX, event.clientY - flowerY) < (mobile ? 105 : 125);
+    };
     const pointerMove = (event: PointerEvent) => {
         if (event.pointerType !== 'touch') {
             const bounds = world.getBoundingClientRect();
             pointerX = THREE.MathUtils.clamp((event.clientX - bounds.left) / bounds.width * 2 - 1, -1, 1);
             pointerY = THREE.MathUtils.clamp((event.clientY - bounds.top) / bounds.height * 2 - 1, -1, 1);
+            canvas.classList.toggle('can-rotate', effects !== 'off' && overFlower(event));
         }
-        if (drag) {
+        if (dragging) {
             const dx = event.clientX - lastX;
             lastX = event.clientX;
-            if (drag === 'flower') {
-                targetAngle += dx * .012;
-                angle = targetAngle;
-                workshop.petunia.plant.rotation.y = angle;
-            }
-            else
-                orbit = THREE.MathUtils.clamp(orbit + dx * .0025, -.58, .58);
+            targetAngle += dx * .012;
+            angle = targetAngle;
+            workshop.petunia.plant.rotation.y = angle;
             cameraPose(true);
             render();
         }
     };
     world.addEventListener('pointermove', pointerMove);
+    const pointerLeave = () => { pointerX = 0; pointerY = 0; canvas.classList.remove('can-rotate'); };
+    world.addEventListener('pointerleave', pointerLeave);
     const pointerDown = (event: PointerEvent) => {
         if (event.button !== 0 || effects === 'off')
             return;
-        const bounds = canvas.getBoundingClientRect();
-        const flower = workshop.anchors.flower.clone().project(camera);
-        const flowerX = bounds.left + (flower.x + 1) * bounds.width / 2;
-        const flowerY = bounds.top + (1 - flower.y) * bounds.height / 2;
-        drag = Math.hypot(event.clientX - flowerX, event.clientY - flowerY) < (mobile ? 105 : 125) ? 'flower' : 'world';
+        if (!overFlower(event))
+            return;
+        dragging = true;
         lastX = event.clientX;
         canvas.setPointerCapture(event.pointerId);
         canvas.classList.add('is-dragging');
     };
-    const pointerUp = () => { drag = null; canvas.classList.remove('is-dragging'); };
+    const pointerUp = () => { dragging = false; canvas.classList.remove('is-dragging'); };
     canvas.addEventListener('pointerdown', pointerDown);
     canvas.addEventListener('pointerup', pointerUp);
     canvas.addEventListener('pointercancel', pointerUp);
@@ -251,31 +254,6 @@ export function mountPetunia(world: HTMLElement, initialEffects: Effects) {
         button.addEventListener('click', action);
         handlers.push(() => button.removeEventListener('click', action));
     });
-    markers.forEach(button => {
-        button.disabled = false;
-        const action = () => {
-            if (button.dataset.worldAction === 'lamp') {
-                const night = workshop.toggleLamp();
-                hero.classList.toggle('workshop-night', night);
-                lantern.intensity = night ? 9 : 5;
-                button.setAttribute('aria-pressed', String(night));
-            }
-            else if (button.dataset.worldAction === 'portal') {
-                const open = workshop.togglePortal();
-                button.setAttribute('aria-pressed', String(open));
-                focus = open ? 'portal' : 'room';
-            }
-            else {
-                const open = workshop.moveTelescope();
-                focus = open ? 'telescope' : 'room';
-                button.setAttribute('aria-pressed', String(open));
-            }
-            cameraPose(effects !== 'full' || userPaused);
-            render();
-        };
-        button.addEventListener('click', action);
-        handlers.push(() => button.removeEventListener('click', action));
-    });
     const contextLost = (event: Event) => {
         event.preventDefault();
         lost = true;
@@ -283,14 +261,14 @@ export function mountPetunia(world: HTMLElement, initialEffects: Effects) {
         stage.classList.remove('scene-ready');
         hero.dataset.scene = 'fallback';
         status.textContent = copy.unavailable;
-        [...controls, ...markers].forEach(button => { button.disabled = true; });
+        controls.forEach(button => { button.disabled = true; });
     };
     const contextRestored = () => {
         lost = false;
         size();
         stage.classList.add('scene-ready');
         hero.dataset.scene = 'ready';
-        [...controls, ...markers].forEach(button => { button.disabled = false; });
+        controls.forEach(button => { button.disabled = false; });
         sync();
     };
     canvas.addEventListener('webglcontextlost', contextLost);
@@ -310,6 +288,7 @@ export function mountPetunia(world: HTMLElement, initialEffects: Effects) {
         document.removeEventListener('visibilitychange', visibility);
         document.removeEventListener('wasd:effects', onEffects);
         world.removeEventListener('pointermove', pointerMove);
+        world.removeEventListener('pointerleave', pointerLeave);
         canvas.removeEventListener('pointerdown', pointerDown);
         canvas.removeEventListener('pointerup', pointerUp);
         canvas.removeEventListener('pointercancel', pointerUp);
