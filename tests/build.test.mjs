@@ -32,12 +32,27 @@ test('Safe zone is a separate decoration region and does not contain links or co
   assert.ok(zone.includes('class="visitors"')); assert.ok(!/<a[ >]|<button[ >]|<input[ >]/.test(zone));
   assert.ok(html.includes('Local simulated visitors'));
 });
-test('Budgets: initial JS under 30KB gzip, CSS under 16KB gzip, HTML under 25KB gzip', async () => {
+test('Budgets: initial JS under 35KB, deferred 3D under 190KB, CSS under 25KB gzip', async () => {
   let js = 0;
-  for (const file of ['client.js', 'projects.js', 'i18n.js', 'presence.js', 'geometry.js', 'theme.js']) js += gzipSync(await readFile(`dist/${file}`)).length;
-  assert.ok(js < 30000, `JS ${js} bytes`);
-  assert.ok(gzipSync(await readFile('dist/styles.css')).length < 16000);
+  const stats = JSON.parse(await readFile('dist/bundle-stats.json', 'utf8'));
+  const initial = new Set(['dist/client.js']);
+  function staticImports(file) {
+    for (const item of stats.outputs[file]?.imports || []) if (item.kind === 'import-statement' && !initial.has(item.path)) {
+      initial.add(item.path); staticImports(item.path);
+    }
+  }
+  staticImports('dist/client.js'); initial.add('dist/theme.js');
+  for (const file of initial) js += gzipSync(await readFile(file)).length;
+  assert.ok(js < 35000, `Initial JS ${js} bytes`);
+  const chunks = Object.keys(stats.outputs).filter(path => path.endsWith('.js') && !initial.has(path));
+  assert.ok(chunks.length > 0, '3D must be deferred to a separate chunk');
+  let deferred = 0;
+  for (const file of chunks) deferred += gzipSync(await readFile(file)).length;
+  assert.ok(deferred < 190000, `Deferred JS ${deferred} bytes`);
+  assert.ok(gzipSync(await readFile('dist/styles.css')).length < 25000);
   assert.ok(gzipSync(await readFile('dist/en/index.html')).length < 25000);
+  assert.ok((await stat('dist/images/guild-workshop.webp')).size < 220000);
+  assert.ok((await stat('dist/images/guild-workshop-mobile.webp')).size < 110000);
 });
 test('Vercel redirects, security headers and JSON-LD hashes are configured', async () => {
   const config = JSON.parse(await readFile('vercel.json', 'utf8'));

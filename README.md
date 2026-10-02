@@ -19,7 +19,7 @@ npm run format
 npm run verify
 ```
 
-`verify` executa formato, lint de sintaxe/segurança, TypeScript strict, testes Node e build. O lint é um verificador pequeno próprio, não ESLint. A formatação TypeScript usa o printer oficial do compilador. O único pacote é TypeScript 5.9.3, usado no desenvolvimento/build; não há dependências de runtime.
+`verify` executa formato, lint de sintaxe/segurança, TypeScript strict, testes Node e build. O lint é um verificador pequeno próprio, não ESLint. A formatação TypeScript usa o printer oficial do compilador. Three.js 0.186.1 é carregado sob demanda na home. TypeScript e esbuild cuidam do build, e Manrope é servida localmente. Não há runtime de servidor.
 
 ## Arquitetura
 
@@ -28,12 +28,17 @@ npm run verify
 - `src/geometry.ts`: geometria SVG compartilhada entre as etapas DRAW/POLY/PAINT/UV.
 - `src/presence.ts`: contrato de presença, provider local, caps e política de reduced motion.
 - `src/client.ts`: interações progressivas; nenhuma requisição de presença ou identificação.
-- `src/styles.css`: tokens WASD, temas, projeto, controles e breakpoints.
+- `src/styles.css` + `src/guild.css`: base funcional e direção de arte da guilda.
+- `scripts/guild-template.mjs` + `src/guild-copy.ts`: narrativa, bancadas e interface da home nos dois idiomas.
+- `src/petunia-model.ts`: corola contínua de cinco lóbulos, folhas, caules e vaso.
+- `src/petunia-scene.ts`: iluminação, câmera, giro, cores, malha e lifecycle.
+- `src/software-renderer.ts`: projeção do mesmo modelo em Canvas quando WebGL2 não está disponível.
+- `src/scene-loader.ts`: carregamento dinâmico, preferência de efeitos e reveal de seções.
 - `scripts/build.mjs`: SSG e templates, metadata, sitemap, robots, CSP e configuração Vercel.
 - `scripts/serve.mjs`: servidor de desenvolvimento; não faz parte do runtime publicado.
 - `tests/`: regras de conteúdo, entidades, geometria, i18n, rotas, segurança e budgets.
 
-Todos os documentos essenciais existem em HTML antes de executar JavaScript. Os módulos JS do navegador são gerados por TypeScript. SVG mantém a demonstração interativa sem WebGL, bibliotecas 3D ou loops contínuos.
+Todos os documentos essenciais existem em HTML antes de executar JavaScript. Os módulos JS do navegador são gerados por TypeScript. A home combina um cenário ilustrado com uma flor 3D real. As demonstrações de produto continuam em SVG. O bundle da flor é separado; as páginas internas não carregam Three.js. O render loop só roda quando a cena está visível, o documento está ativo e Effects está em Full: até 30 FPS com WebGL2 ou 15 FPS no fallback Canvas. Reduced renderiza poses estáticas e interações; Off inicial preserva a imagem sem solicitar o bundle 3D.
 
 ## Por que SSG em TypeScript
 
@@ -47,7 +52,7 @@ Status descritivos evitam transformar desenvolvimento, fundação ou release can
 
 ## i18n e SEO
 
-As rotas canônicas são `/en/` e `/pt-BR/`, com cada projeto em `/<locale>/projects/<slug>/`. `/` redireciona para `/en/`; `/projects/...` possui redirect para a versão inglesa. A troca de idioma conserva o projeto atual. Title, description, canonical, hreflang, OpenGraph, Twitter e JSON-LD são gerados por página; sitemap inclui ambos os idiomas. Não se inventa imagem de produto ou social card. As imagens atuais são estudos SVG autorais, não screenshots dos aplicativos.
+As rotas canônicas são `/en/` e `/pt-BR/`, com cada projeto em `/<locale>/projects/<slug>/`. `/` redireciona para `/en/`; `/projects/...` possui redirect para a versão inglesa. A troca de idioma conserva o projeto atual. Title, description, canonical, hreflang, OpenGraph, Twitter e JSON-LD são gerados por página; sitemap inclui ambos os idiomas. Não se inventa imagem de produto ou social card. O cenário, a petúnia de apoio e as miniaturas são arte de apresentação; não são screenshots dos aplicativos. O modelo interativo tem geometria procedural própria. Veja `docs/DESIGN.md` para fontes e prompts.
 
 ## Efeitos e presença
 
@@ -63,7 +68,7 @@ HTML semântico, skip link, foco visível, dialog nativo com retorno de foco, ta
 
 ## Performance
 
-Budgets de CI: JS inicial <30 KB gzip, CSS <16 KB gzip, HTML da home <25 KB gzip. Sem fontes remotas, vídeo, WebGL, parallax, blur pesado ou requisições de APIs no carregamento. SVG define suas dimensões; o asset mantém a mesma moldura durante interações.
+Budgets de CI: JS inicial <35 KB gzip, chunk 3D adicional <190 KB gzip, CSS <25 KB gzip e HTML da home <25 KB gzip. O cenário WebP tem 171 KB no desktop e 85 KB no mobile. Fonte local, DPR limitado, sem vídeo, sem postprocessing ou sombras dinâmicas, parallax de poucos pixels e pausa automática fora da tela. Tamanhos explícitos e posições estáveis reduzem alterações de layout.
 
 Dados de campo LCP/CLS/INP só podem ser declarados depois de publicar e medir tráfego real. As medições locais e limites estão em `docs/VALIDATION.md`.
 
@@ -80,7 +85,7 @@ vercel deploy
 vercel promote <preview-url>
 ```
 
-Conecte o repositório GitHub independente do site: branches/PRs geram Preview, main é a branch de produção. A CI roda os gates. Não reutilize o projeto `petunia3d` da Vercel: ele hospeda documentação VitePress.
+Projeto oficial: `wasd-studio` na equipe `raillens-projects`. Conecte `raillen/wasd-studio` ao projeto: branches/PRs geram Preview, main é a branch de produção. A CI roda os gates. Não reutilize o projeto `petunia3d` da Vercel: ele hospeda documentação VitePress.
 
 Associe `wasd.lat` e `www.wasd.lat` ao projeto novo. O redirect de www é gerado. Use os registros DNS que a Vercel indicar para esse projeto; não presuma valores históricos nem altere uma zona sem acesso. Veja `docs/DEPLOYMENT.md` para checklist de validação.
 
@@ -92,4 +97,4 @@ Analytics não foi ativado em uma conta remota. A primeira versão não coleta t
 
 ## Estado da entrega
 
-Implementação, build e testes locais realizados. **Preview Vercel, Production, domínio e push ao GitHub ainda não realizados**: a ferramenta de deploy do conector retornou `Tool deploy_to_vercel not found`; não havia CLI autenticada nem operação de criar repositório no conector GitHub disponível. Não existe uma URL pública nova a declarar. O código e a saída compilada devem permanecer preservados até a autorização do caminho de publicação.
+A versão original foi publicada pelo usuário em https://wasd-studio.vercel.app/ e enviada a `raillen/wasd-studio`. O redesenho da guilda é a segunda versão: cenário próximo da referência fornecida, petúnia procedural 3D, controles de cor/giro/malha/pausa, tipografia Manrope local e bancadas de projetos. O estado verificável de publicação da revisão e suas limitações estão em `docs/DEPLOYMENT.md` e `docs/VALIDATION.md`.

@@ -4,7 +4,7 @@ import { resolve, extname, sep } from 'node:path';
 const root = resolve('dist');
 const portArgument = process.argv.indexOf('--port');
 const port = Number(portArgument >= 0 ? process.argv[portArgument + 1] : process.env.PORT || 3000);
-const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.json': 'application/json', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8' };
+const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.woff2': 'font/woff2', '.json': 'application/json', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8' };
 const config = JSON.parse(await readFile('vercel.json', 'utf8'));
 // Local-only iframe QA. Vercel retains frame-ancestors 'none' in production.
 const headers = Object.fromEntries(config.headers[0].headers.map(x => [x.key, x.value.replace('; upgrade-insecure-requests', '').replace("frame-ancestors 'none'", "frame-ancestors 'self'")]));
