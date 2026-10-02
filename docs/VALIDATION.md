@@ -8,12 +8,20 @@
 | --- | ---: |
 | JS inicial, incluindo imports estáticos e theme | 14.248 bytes gzip |
 | Chunk 3D carregado sob demanda | 146.430 bytes gzip |
-| CSS total | 15.246 bytes gzip |
-| HTML home EN | 5.352 bytes gzip |
+| CSS total | 15.695 bytes gzip |
+| HTML home EN | 5.362 bytes gzip |
 | Fundo desktop e dois artesãos WebP | 138.364 bytes |
 | Fundo mobile e dois artesãos WebP | 89.382 bytes |
 
 Valores de payload de build; não representam LCP/CLS/INP ou experiência de campo.
+
+## Ajuste da composição mobile — 02/10/2026
+
+- EN e PT-BR em 320/390/768 px: título centralizado em duas linhas, com quebras naturais e tipografia proporcional. Largura útil e scrollWidth coincidem em cada iframe; não há overflow horizontal. Desktop em 1363 × 900 conserva as três linhas e o alinhamento à esquerda.
+- A hero mobile acompanha a altura do conteúdo. Em 390 px, os botões terminam em y=428, a cena começa em y=448 e as bancadas em y=960. Em 320 px, os botões empilham, terminam em y=472, a cena começa em y=492 e as bancadas em y=952. Controles e cards não sobrepõem as ações.
+- O recorte da cena limita o parallax ao próprio painel e elimina a faixa de imagem que escapava sobre a transição abaixo dos botões.
+- Marfim em PT-BR/320 e pausa em EN/PT-BR/390 responderam na UI. Os sete controles continuam localizados e cabem em uma linha. Nenhum erro da aplicação foi capturado na prévia.
+- A revisão foi feita no deployment de preview do commit `28979f97685d7bde5bc6682773c55654b8ac86b5`, com documentos da hero em iframes da mesma origem. A fixture temporária é removida antes do merge e não integra o build final. Mantêm-se os limites de teste remoto/Canvas descritos abaixo.
 
 ## Revisão da hero híbrida — 02/10/2026
 
