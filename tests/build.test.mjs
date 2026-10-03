@@ -55,12 +55,37 @@ test('Budgets: initial JS under 35KB, deferred 3D under 190KB, CSS under 25KB gz
   assert.ok((await stat('dist/images/guild-workshop-layered.webp')).size + artisans < 220000);
   assert.ok((await stat('dist/images/guild-workshop-layered-mobile.webp')).size + artisans < 110000);
 });
-test('Vercel redirects, security headers and JSON-LD hashes are configured', async () => {
+test('Vercel locale redirects preserve the request origin and CSP stays restricted', async () => {
   const config = JSON.parse(await readFile('vercel.json', 'utf8'));
   assert.equal(config.outputDirectory, 'dist');
   assert.ok(config.redirects.find(r => r.source === '/' && r.destination === '/en/'));
-  assert.ok(config.redirects.find(r => r.has?.[0].value === 'www.wasd.lat'));
+  for (const origin of ['https://www.wasd.lat', 'https://wasd.lat', 'https://wasd-studio.vercel.app']) {
+    for (const redirect of config.redirects) assert.equal(new URL(redirect.destination, origin).origin, origin, 'Application redirects must not move assets to another host');
+  }
   const csp = config.headers[0].headers.find(h => h.key === 'Content-Security-Policy').value;
   assert.ok(csp.includes("object-src 'none'")); assert.ok(csp.includes("'sha256-"));
+  for (const directive of ["default-src 'self'", "script-src 'self'", "style-src 'self'", "img-src 'self' data:", "font-src 'self'", "connect-src 'self'"]) assert.ok(csp.includes(directive));
   assert.ok(!csp.includes('unsafe-eval'));
+});
+test('Page assets resolve locally on custom domains and preview origins', async () => {
+  const manifest = JSON.parse(await readFile('dist/build-manifest.json', 'utf8'));
+  const assets = new Set();
+  for (const route of manifest.routes) {
+    const html = await readFile(`dist${route}index.html`, 'utf8');
+    for (const match of html.matchAll(/<(script|img|source|link)\b[^>]*>/g)) {
+      const attributes = Object.fromEntries([...match[0].matchAll(/\b(src|srcset|href|rel)="([^"]*)"/g)].map(attribute => [attribute[1], attribute[2]]));
+      if (match[1] === 'link' && !['stylesheet', 'preload', 'modulepreload', 'icon'].includes(attributes.rel)) continue;
+      const sources = [attributes.src, attributes.href, ...(attributes.srcset?.split(',').map(source => source.trim().split(/\s+/)[0]) || [])].filter(Boolean);
+      for (const source of sources) {
+        assert.match(source, /^\/(?!\/)/, `Asset must be relative to the request origin: ${source}`);
+        for (const origin of ['https://www.wasd.lat', 'https://wasd.lat', 'https://preview.vercel.app']) {
+          const asset = new URL(source, origin + route);
+          assert.equal(asset.origin, origin);
+          assets.add(asset.pathname);
+        }
+      }
+    }
+  }
+  assert.ok(assets.has('/theme.js') && assets.has('/client.js') && assets.has('/styles.css'));
+  for (const path of assets) await stat(`dist${path}`);
 });

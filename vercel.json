@@ -16,17 +16,6 @@
       "source": "/projects/:path*",
       "destination": "/en/projects/:path*",
       "permanent": true
-    },
-    {
-      "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.wasd.lat"
-        }
-      ],
-      "destination": "https://wasd.lat/:path*",
-      "permanent": true
     }
   ],
   "headers": [
