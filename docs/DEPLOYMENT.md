@@ -19,9 +19,17 @@ A CLI desta sessão respondeu Logged out. O conector Vercel permite leitura, mas
 
 Framework Other; Node 24; build `npm run build`; output `dist`; instalação `npm ci --ignore-scripts --include=dev`. esbuild usa o pacote binário opcional da plataforma, incluído no lockfile. `vercel.json` é gerado pelo build para atualizar hashes CSP. Não há secrets necessários para a interface. `SITE_URL` controla canonical e sitemap; o default permanece https://wasd.lat para a marca oficial.
 
+Os assets usam caminhos relativos à origem da requisição. O código não redireciona hosts: `www`, domínio sem `www` e previews servem seus próprios scripts, CSS, imagens, fontes e chunks, respeitando a CSP `self`. Se houver preferência por um domínio principal, configurar o redirecionamento de domínio completo em **Vercel → Settings → Domains**. `SITE_URL` altera os metadados de SEO e não a origem dos assets.
+
+## Correção de origem — 03/10/2026
+
+- Antes da correção, `https://www.wasd.lat/en/` respondia 200, mas `/theme.js` no mesmo host respondia 308 com destino `https://wasd.lat/theme.js`. A página e os assets ficavam em origens distintas, reproduzindo o bloqueio CSP informado pelo usuário.
+- A regra de host foi removida do gerador e de `vercel.json`. Continuam os redirecionamentos locais de idioma e rotas antigas. A política CSP e os hashes de JSON-LD permanecem restritos à origem da página.
+- A regressão verifica os assets das 10 rotas, sua existência local e a resolução em domínios com/sem `www` e previews. O domínio observado nos testes HTTP é `www.wasd.lat`.
+
 ## Checklist de publicação da revisão
 
-1. Confirmar gates do commit: formato, lint, TypeScript, 15 testes e build.
+1. Confirmar gates do commit: formato, lint, TypeScript, 16 testes e build.
 2. Publicar Preview no projeto `wasd-studio`, conferindo SHA e assets/chunks/fontes locais.
 3. Confirmar home EN/PT, navegação, project pages e 404.
 4. Confirmar cores, giro, malha, pausa, Full/Reduced/Off e alternativas de renderização. Medir GPU/WebGL em um navegador que disponibilize o contexto.
