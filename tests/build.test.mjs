@@ -39,6 +39,11 @@ test('Every route is usable without scripting and all internal hrefs resolve', a
     }
 });
 
+test('The site root forwards to the English home', async () => {
+    const html = await readFile('dist/index.html', 'utf8');
+    assert.ok(html.includes('http-equiv="refresh" content="0; url=/en/"'));
+    assert.ok(html.includes('href="/en/"'));
+});
 test('Home follows the content-first layout: featured project, filters and all cards', async () => {
     const html = await readFile('dist/en/index.html', 'utf8');
     assert.ok(html.includes('class="featured-card"'));

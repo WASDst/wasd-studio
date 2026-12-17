@@ -57,6 +57,7 @@ for (const locale of locales) {
     await writeFile(new URL(`${locale}/404.html`, out), html);
 }
 await cp(new URL('en/404.html', out), new URL('404.html', out));
+await writeFile(new URL('index.html', out), `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${base}/en/"><link rel="canonical" href="${site}/en/"><title>WASD.Studio</title></head><body><p><a href="${base}/en/">WASD.Studio</a></p></body></html>`);
 await writeFile(new URL('robots.txt', out), `User-agent: *\nAllow: /\nDisallow: /en/404\nDisallow: /pt-BR/404\nSitemap: ${site}/sitemap.xml\n`);
 await writeFile(new URL('sitemap.xml', out), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${[...new Set(sitemapPaths)].map(path => locales.map(locale => `<url><loc>${site}/${locale}${path}</loc>${locales.map(item => `<xhtml:link rel="alternate" hreflang="${item}" href="${site}/${item}${path}"/>`).join('')}</url>`).join('')).join('')}</urlset>`);
 const csp = `default-src 'self'; script-src 'self' ${[...hashes].join(' ')}; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; upgrade-insecure-requests`;
