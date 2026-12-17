@@ -44,11 +44,13 @@ h1, h2, h3 { font-weight: 800; line-height: 1; }
 .announcement span { display: block; max-width: var(--max); margin: 0 auto; padding: 9px var(--gutter); text-align: center; font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
 
 .header { max-width: var(--max); margin: 0 auto; border-inline: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--paper); display: flex; align-items: center; gap: 28px; min-height: 84px; padding: 0 var(--gutter); }
-.brand { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
-.brand-mark { display: inline-flex; flex: 0 0 auto; }
-.brand-mark svg { display: block; width: 28px; height: 28px; }
+.brand { display: inline-flex; align-items: center; gap: 12px; white-space: nowrap; }
+.brand-keys { width: 44px; display: grid; grid-template-columns: repeat(3, 13px); gap: 2px; font: 700 10px/13px var(--mono, ui-monospace, monospace); text-align: center; color: var(--foreground); flex: 0 0 auto; }
+.brand-keys i { font-style: normal; border: 1px solid var(--foreground); border-radius: 2px; }
+.brand-keys i:first-child { grid-column: 2; }
+.brand-keys i:nth-child(2) { grid-column: 1; }
 .brand-name { font-size: 27px; font-weight: 800; letter-spacing: -.045em; line-height: 1; }
-.brand-dot { color: var(--muted); }
+.brand-dot { color: #879c47; }
 .brand-tag { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .nav { display: flex; align-items: center; gap: 26px; margin-left: auto; font-size: 13px; font-weight: 500; }
 .nav a { position: relative; padding: 28px 0; }

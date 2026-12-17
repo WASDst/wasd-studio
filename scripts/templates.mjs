@@ -8,7 +8,7 @@ export const withBase = (html, base) => base ? html.replaceAll('href="/', `href=
 const categories = [...new Set(projects.map(project => project.category))];
 
 export function brand(locale) {
-    return `<a class="brand" href="/${locale}/" aria-label="WASD"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" width="28" height="28" focusable="false"><rect width="64" height="64" rx="14" fill="#272a24"/><path d="M10 18H19L23 38L28 25H36L41 38L45 18H54L47 47H38L32 34L26 47H17Z" fill="#d0dc8b"/></svg></span><span class="brand-name">WASD<span class="brand-dot">.</span></span><span class="brand-tag">/ Software + Games</span></a>`;
+    return `<a class="brand" href="/${locale}/" aria-label="WASD"><span class="brand-keys" aria-hidden="true"><i>W</i><i>A</i><i>S</i><i>D</i></span><span class="brand-name">WASD<span class="brand-dot">.</span></span><span class="brand-tag">/ Software + Games</span></a>`;
 }
 
 export function announcement(locale) {
