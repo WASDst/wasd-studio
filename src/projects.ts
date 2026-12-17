@@ -39,7 +39,7 @@ export interface Project {
     }[];
 }
 const l = (en: string, pt: string): Localized => ({ en, 'pt-BR': pt });
-const repo = (slug: string) => `https://github.com/raillen/${slug}`;
+const repo = (slug: string) => `https://github.com/wasdst/${slug}`;
 export const projects: Project[] = [
     {
         id: 'petunia3d', slug: 'petunia3d', name: 'Petunia3D', category: 'creative-tools', accent: '#b58cff',

@@ -9,7 +9,7 @@ test('Project registry has unique routes, reviewed evidence and truthful release
     for (const project of projects) {
         assert.match(project.slug, /^[a-z0-9-]+$/);
         assert.ok(project.evidence.length);
-        assert.ok(project.links.source.startsWith('https://github.com/raillen/'));
+        assert.ok(project.links.source.startsWith('https://github.com/wasdst/'));
         for (const locale of locales) {
             assert.ok(project.description[locale]); assert.ok(project.note[locale]); assert.ok(project.tagline[locale]);
         }

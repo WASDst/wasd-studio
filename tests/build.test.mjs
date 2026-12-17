@@ -11,7 +11,7 @@ test('All project pages are static, indexed, bilingual and canonical', async () 
     for (const locale of locales) for (const project of projects) {
         const html = await readFile(`dist/${locale}/projects/${project.slug}/index.html`, 'utf8');
         assert.ok(html.includes(`<html lang="${locale}">`));
-        assert.ok(html.includes(`<title>${project.name} · WASD.Studio</title>`));
+        assert.ok(html.includes(`<title>${project.name} · WASD</title>`));
         assert.ok(html.includes(`https://wasd.lat/${locale}/projects/${project.slug}/`));
         assert.ok(html.includes('hreflang="pt-BR"'));
         assert.ok(html.includes(project.links.source));

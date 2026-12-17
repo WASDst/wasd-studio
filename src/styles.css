@@ -44,8 +44,10 @@ h1, h2, h3 { font-weight: 800; line-height: 1; }
 .announcement span { display: block; max-width: var(--max); margin: 0 auto; padding: 9px var(--gutter); text-align: center; font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
 
 .header { max-width: var(--max); margin: 0 auto; border-inline: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--paper); display: flex; align-items: center; gap: 28px; min-height: 84px; padding: 0 var(--gutter); }
-.brand { display: inline-flex; align-items: baseline; gap: 10px; white-space: nowrap; }
-.brand-name { font-size: 27px; font-weight: 800; letter-spacing: -.045em; }
+.brand { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
+.brand-mark { display: inline-flex; flex: 0 0 auto; }
+.brand-mark svg { display: block; width: 28px; height: 28px; }
+.brand-name { font-size: 27px; font-weight: 800; letter-spacing: -.045em; line-height: 1; }
 .brand-dot { color: var(--muted); }
 .brand-tag { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .nav { display: flex; align-items: center; gap: 26px; margin-left: auto; font-size: 13px; font-weight: 500; }

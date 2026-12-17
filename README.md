@@ -70,7 +70,7 @@ vercel deploy
 vercel promote <preview-url>
 ```
 
-Projeto oficial: `wasd-studio` na equipe `raillens-projects`. Conecte `raillen/wasd-studio` ao projeto: branches/PRs geram Preview, main é a branch de produção. A CI roda os gates. Não reutilize o projeto `petunia3d` da Vercel: ele hospeda documentação VitePress.
+Projeto oficial: `wasd-studio` na equipe `raillens-projects`. Conecte `wasdst/wasd-studio` ao projeto: branches/PRs geram Preview, main é a branch de produção. A CI roda os gates. Não reutilize o projeto `petunia3d` da Vercel: ele hospeda documentação VitePress.
 
 `SITE_URL` é opcional no build: o default é `https://wasd.lat`; só aceita origem HTTPS confiável. Não é um segredo. `.env.example` documenta esse valor. Não há variáveis públicas ou tokens necessários à interface, e a primeira versão não coleta telemetria.
 

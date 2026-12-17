@@ -2,7 +2,7 @@
 
 ## Base observada
 
-- Repositório oficial: `raillen/wasd-studio`.
+- Repositório oficial: `wasdst/wasd-studio`.
 - Projeto Vercel: `wasd-studio` (`prj_Ma40yXyun7SYnz11EysF1MYP9Dv5`), equipe `raillens-projects`.
 - URL existente informada pelo usuário e confirmada na configuração: https://wasd-studio.vercel.app/.
 - Deployment original READY/production: `dpl_JkFiQ5LUZmXcoU5y7h15dJrntZcn`, source `cli`, sem metadata Git na resposta.

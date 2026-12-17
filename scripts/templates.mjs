@@ -8,7 +8,7 @@ export const withBase = (html, base) => base ? html.replaceAll('href="/', `href=
 const categories = [...new Set(projects.map(project => project.category))];
 
 export function brand(locale) {
-    return `<a class="brand" href="/${locale}/" aria-label="WASD.Studio"><span class="brand-name">WASD<span class="brand-dot">.</span>Studio</span><span class="brand-tag">/ Software + Games</span></a>`;
+    return `<a class="brand" href="/${locale}/" aria-label="WASD"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" width="28" height="28" focusable="false"><rect width="64" height="64" rx="14" fill="#272a24"/><path d="M10 18H19L23 38L28 25H36L41 38L45 18H54L47 47H38L32 34L26 47H17Z" fill="#d0dc8b"/></svg></span><span class="brand-name">WASD<span class="brand-dot">.</span></span><span class="brand-tag">/ Software + Games</span></a>`;
 }
 
 export function announcement(locale) {
@@ -19,13 +19,13 @@ export function nav(locale, path) {
     const c = t(locale);
     const alternate = locale === 'en' ? 'pt-BR' : 'en';
     const projectsActive = path.startsWith('/projects/');
-    return `<a class="skip" href="#main">${e(c.skip)}</a>${announcement(locale)}<header class="header">${brand(locale)}<nav class="nav" aria-label="${e(c.primaryNav)}"><a href="/${locale}/#work">${e(c.work)}</a><a href="/${locale}/projects/"${projectsActive ? ' aria-current="page"' : ''}>${e(c.projects)}</a><a href="/${locale}/#studio">${e(c.studio)}</a><a href="https://github.com/raillen">${e(c.openSource)} ${arrow}</a></nav><div class="header-actions"><button class="icon-button command-trigger" data-open-command aria-label="${e(c.command)}"><span aria-hidden="true">⌕</span></button><a class="header-link" href="https://github.com/raillen">${e(c.documentation)}</a><a class="button button-dark header-cta" href="/${locale}/projects/">${e(c.exploreProjects)} <span aria-hidden="true">→</span></a><a class="language" href="/${alternate}${path}" lang="${alternate}" aria-label="${e(c.language)}: ${alternate}">${locale === 'en' ? 'PT' : 'EN'}</a></div></header>`;
+    return `<a class="skip" href="#main">${e(c.skip)}</a>${announcement(locale)}<header class="header">${brand(locale)}<nav class="nav" aria-label="${e(c.primaryNav)}"><a href="/${locale}/#work">${e(c.work)}</a><a href="/${locale}/projects/"${projectsActive ? ' aria-current="page"' : ''}>${e(c.projects)}</a><a href="/${locale}/#studio">${e(c.studio)}</a><a href="https://github.com/wasdst">${e(c.openSource)} ${arrow}</a></nav><div class="header-actions"><button class="icon-button command-trigger" data-open-command aria-label="${e(c.command)}"><span aria-hidden="true">⌕</span></button><a class="header-link" href="https://www.linkedin.com/in/raillen/">LinkedIn ${arrow}</a><a class="button button-dark header-cta" href="/${locale}/projects/">${e(c.exploreProjects)} <span aria-hidden="true">→</span></a><a class="language" href="/${alternate}${path}" lang="${alternate}" aria-label="${e(c.language)}: ${alternate}">${locale === 'en' ? 'PT' : 'EN'}</a></div></header>`;
 }
 
 export function footer(locale, path) {
     const c = t(locale);
     const alternate = locale === 'en' ? 'pt-BR' : 'en';
-    return `<footer class="footer"><div class="footer-brand">${brand(locale)}<p>${e(c.footer)}</p></div><div class="footer-links"><a href="/${locale}/projects/">${e(c.projects)}</a><a href="https://github.com/raillen">GitHub ${arrow}</a><a href="/${locale}/#studio">${e(c.studio)}</a><a href="/${alternate}${path}" lang="${alternate}">${locale === 'en' ? 'Português' : 'English'}</a></div><div class="footer-bottom"><span>© ${new Date().getUTCFullYear()} WASD.Studio</span><span>Software / Games / Creative tools</span><span>${e(c.metaIndependent)}</span></div></footer>`;
+    return `<footer class="footer"><div class="footer-brand">${brand(locale)}<p>${e(c.footer)}</p></div><div class="footer-links"><a href="/${locale}/projects/">${e(c.projects)}</a><a href="https://github.com/wasdst">GitHub ${arrow}</a><a href="https://www.linkedin.com/in/raillen/">LinkedIn ${arrow}</a><a href="/${locale}/#studio">${e(c.studio)}</a><a href="/${alternate}${path}" lang="${alternate}">${locale === 'en' ? 'Português' : 'English'}</a></div><div class="footer-bottom"><span>© ${new Date().getUTCFullYear()} Raillen</span><span>Software / Games / Creative tools</span><span>${e(c.metaIndependent)}</span></div></footer>`;
 }
 
 export function palette(locale) {
@@ -39,7 +39,8 @@ export function palette(locale) {
             { label: `${project.name} · ${e(c.roadmap)}`, href: project.links.roadmap },
             ...(project.release ? [{ label: `${project.name} · ${e(c.releases)}`, href: project.release.url }] : [])
         ]),
-        { label: 'GitHub · WASD.Studio', href: 'https://github.com/raillen' },
+        { label: 'GitHub · WASD', href: 'https://github.com/wasdst' },
+        { label: 'LinkedIn · Raillen', href: 'https://www.linkedin.com/in/raillen/' },
         { label: c.studio, href: `/${locale}/#studio` }
     ];
     return `<dialog id="command-dialog" aria-labelledby="command-title"><div class="command-head"><h2 id="command-title">${e(c.command)}</h2><button class="icon-button" data-close-command aria-label="${e(c.close)}">×</button></div><label class="sr-only" for="command-search">${e(c.command)}</label><input id="command-search" type="search" autocomplete="off" placeholder="${e(c.command)}" aria-controls="command-results"><div id="command-results">${commands.map(command => `<a href="${e(command.href)}" class="command-item" data-command-label="${e(command.label.toLowerCase())}">${e(command.label)} ${arrow}</a>`).join('')}</div><p id="command-empty" hidden>${e(c.noResults)}</p><div class="command-foot"><span>↑ ↓ · Enter</span><kbd>Esc</kbd></div></dialog>`;
@@ -72,7 +73,7 @@ function hero(locale) {
     const c = t(locale);
     const featured = projects.find(project => project.slug === 'petunia3d') ?? projects[0];
     const href = projectPath(locale, featured.slug);
-    return `<section class="hero"><div class="hero-copy"><p class="eyebrow"><span>01</span> / ${e(c.eyebrow)}</p><h1>${c.hero}</h1><p class="hero-intro">${e(c.intro)}</p><div class="hero-actions"><a class="button button-dark" href="/${locale}/projects/">${e(c.exploreProjects)} <span aria-hidden="true">→</span></a><a class="button button-outline" href="https://github.com/raillen">${e(c.viewGithub)} <span aria-hidden="true">↓</span></a></div><p class="hero-meta"><span>${e(c.metaIndependent)}</span><span>${e(c.metaPlatforms)}</span><span>${pad(projects.length)} ${e(c.projects)}</span><span>${e(c.metaOpen)}</span></p></div><article class="featured-card" style="--project-accent:${featured.accent}"><div class="featured-content"><span class="badge">${e(c.featured)} // ${e(categoryLabel(locale)[featured.category])}</span><h2><a href="${href}">${e(featured.name)}</a></h2><p class="featured-tagline">${e(featured.tagline[locale])}</p><p class="featured-description">${e(featured.description[locale])}</p><div class="featured-tags"><span>${e(featured.stage[locale])}</span><span>${featured.technologies.map(e).join(' · ')}</span></div><div class="featured-foot"><a class="featured-link" href="${href}">${e(c.featuredCta)} <span aria-hidden="true">→</span></a></div></div></article></section>`;
+    return `<section class="hero"><div class="hero-copy"><p class="eyebrow"><span>01</span> / ${e(c.eyebrow)}</p><h1>${c.hero}</h1><p class="hero-intro">${e(c.intro)}</p><div class="hero-actions"><a class="button button-dark" href="/${locale}/projects/">${e(c.exploreProjects)} <span aria-hidden="true">→</span></a><a class="button button-outline" href="https://github.com/wasdst">${e(c.viewGithub)} <span aria-hidden="true">↓</span></a></div><p class="hero-meta"><span>${e(c.metaIndependent)}</span><span>${e(c.metaPlatforms)}</span><span>${pad(projects.length)} ${e(c.projects)}</span><span>${e(c.metaOpen)}</span></p></div><article class="featured-card" style="--project-accent:${featured.accent}"><div class="featured-content"><span class="badge">${e(c.featured)} // ${e(categoryLabel(locale)[featured.category])}</span><h2><a href="${href}">${e(featured.name)}</a></h2><p class="featured-tagline">${e(featured.tagline[locale])}</p><p class="featured-description">${e(featured.description[locale])}</p><div class="featured-tags"><span>${e(featured.stage[locale])}</span><span>${featured.technologies.map(e).join(' · ')}</span></div><div class="featured-foot"><a class="featured-link" href="${href}">${e(c.featuredCta)} <span aria-hidden="true">→</span></a></div></div></article></section>`;
 }
 
 function projectsSection(locale) {
@@ -82,7 +83,7 @@ function projectsSection(locale) {
 
 function studio(locale) {
     const c = t(locale);
-    return `<section class="studio" id="studio"><div class="studio-heading"><p class="eyebrow"><span>03</span> / ${e(c.studio)}</p><h2>${c.studioTitle}</h2></div><div class="studio-copy"><p>${e(c.studioBody)}</p><p class="studio-note">${e(c.studioNote)}</p><a class="text-link" href="https://github.com/raillen">${e(c.studioOpen)} ${arrow}</a></div></section>`;
+    return `<section class="studio" id="studio"><div class="studio-heading"><p class="eyebrow"><span>03</span> / ${e(c.studio)}</p><h2>${c.studioTitle}</h2></div><div class="studio-copy"><p>${e(c.studioBody)}</p><p class="studio-note">${e(c.studioNote)}</p><a class="text-link" href="https://github.com/wasdst">${e(c.studioOpen)} ${arrow}</a> <a class="text-link" href="https://www.linkedin.com/in/raillen/">LinkedIn ${arrow}</a></div></section>`;
 }
 
 export function home(locale) {
