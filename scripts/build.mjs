@@ -1,100 +1,67 @@
 import { mkdir, readFile, writeFile, rm, cp } from 'node:fs/promises';
 import { build } from 'esbuild';
-import { guildHero, guildStory } from './guild-template.mjs';
-import { guildText } from '../src/guild-copy.ts';
 import { createHash } from 'node:crypto';
-import { projects, locales, projectPath } from '../src/projects.ts';
+import { projects, locales } from '../src/projects.ts';
 import { t } from '../src/i18n.ts';
-import { plantSvg, uvSvg } from '../src/geometry.ts';
+import { nav, footer, palette, home, explorer, detail, notFound, withBase } from './templates.mjs';
 
 const origin = process.env.SITE_URL || 'https://wasd.lat';
 if (!/^https:\/\/[a-z0-9.-]+(?::\d+)?$/i.test(origin)) throw new Error('SITE_URL must be a trusted HTTPS origin without a path.');
+const base = (process.env.BASE_PATH || '').replace(/\/+$/, '');
+if (base && !/^\/[a-z0-9._-]+(\/[a-z0-9._-]+)*$/i.test(base)) throw new Error('BASE_PATH must be a URL path such as /repo-name.');
+const site = `${origin}${base}`;
 const out = new URL('../dist/', import.meta.url);
 const e = value => String(value).replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
-const arrow = '<span aria-hidden="true">↗</span>';
-const button = (href, text, kind = '', extra = '') => `<a href="${e(href)}" class="button ${kind}" ${extra}>${e(text)} ${arrow}</a>`;
-const local = (locale, en, pt) => locale === 'en' ? en : pt;
 const hashes = new Set();
 const jsonScript = data => {
-  const json = JSON.stringify(data).replaceAll('<', '\\u003c');
-  hashes.add(`'sha256-${createHash('sha256').update(json).digest('base64')}'`);
-  return `<script type="application/ld+json">${json}</script>`;
+    const json = JSON.stringify(data).replaceAll('<', '\\u003c');
+    hashes.add(`'sha256-${createHash('sha256').update(json).digest('base64')}'`);
+    return `<script type="application/ld+json">${json}</script>`;
 };
-const brand = '<span class="brand-keys" aria-hidden="true"><i>W</i><i>A</i><i>S</i><i>D</i></span><span>WASD<span class="brand-dot">.</span>Studio</span>';
-const nav = (locale, path) => {
-  const c = t(locale); const alternate = locale === 'en' ? 'pt-BR' : 'en'; const guild = guildText(locale);
-  return `<a class="skip" href="#main">${c.skip}</a><header class="header"><a class="brand" href="/${locale}/" aria-label="WASD.Studio">${brand}</a><nav aria-label="${c.projects}"><a href="/${locale}/projects/" ${path === '/projects/' ? 'aria-current="page"' : ''}>${c.projects}</a><a class="nav-lab" href="/${locale}/#workbench">${guild.lab}</a><a href="/${locale}/#studio">${guild.about}</a><a class="nav-source" href="https://github.com/wasd-lat">GitHub ${arrow}</a></nav><div class="header-actions"><a class="language" href="/${alternate}${path}" lang="${alternate}" aria-label="${c.language}: ${alternate}">${locale === 'en' ? 'PT' : 'EN'}</a><button class="command-trigger" data-open-command aria-label="${c.command}"><span aria-hidden="true">⌕</span><kbd>Ctrl K</kbd></button></div></header>`;
-};
-const footer = locale => {
-  const c = t(locale);
-  return `<footer class="footer"><div><a class="brand" href="/${locale}/">${brand}</a><p>${c.footer}</p></div><div class="footer-links"><a href="/${locale}/projects/">${c.projects}</a><a href="https://github.com/wasd-lat">GitHub ${arrow}</a><a href="/${locale}/#studio">${c.about}</a></div><div class="preferences"><label for="effects">${c.effects}</label><select id="effects"><option value="full">${c.full}</option><option value="reduced">${c.reduced}</option><option value="off">${c.off}</option></select><button class="icon-button" id="theme" aria-label="${c.theme}">◐</button></div><div class="footer-bottom"><span>© ${new Date().getUTCFullYear()} WASD.Studio</span><span>Software / Games / Creative tools</span><span>Independent by design</span></div></footer>`;
-};
-function palette(locale) {
-  const c = t(locale);
-  const commands = [{ label: c.home, href: `/${locale}/` }, { label: c.projects, href: `/${locale}/projects/` }, ...projects.flatMap(p => [{ label: p.name, href: projectPath(locale, p.slug) }, { label: `${p.name} · ${c.docs}`, href: p.links.docs }, { label: `${p.name} · ${c.roadmap}`, href: p.links.roadmap }, ...(p.release ? [{ label: `${p.name} · ${c.releases}`, href: p.release.url }] : [])]), { label: 'GitHub · WASD.Studio', href: 'https://github.com/wasd-lat' }, { label: c.themeCommand, action: 'theme' }, { label: c.effectsCommand, action: 'effects' }, { label: c.toggleWire, action: 'wire' }, { label: c.floorCommand, href: `/${locale}/#garden` }];
-  return `<dialog id="command-dialog" aria-labelledby="command-title"><div class="command-head"><h2 id="command-title">${c.command}</h2><button class="icon-button" data-close-command aria-label="${c.close}">×</button></div><label class="sr-only" for="command-search">${c.command}</label><input id="command-search" type="search" autocomplete="off" placeholder="${c.command}" aria-controls="command-results"><div id="command-results">${commands.filter(x => x.href || x.action).map(x => x.href ? `<a href="${e(x.href)}" class="command-item" data-command-label="${e(x.label.toLowerCase())}">${e(x.label)} ${arrow}</a>` : `<button class="command-item" data-action="${x.action}" data-command-label="${e(x.label.toLowerCase())}">${e(x.label)} <span aria-hidden="true">↵</span></button>`).join('')}</div><p id="command-empty" hidden>${c.noResults}</p><div class="command-foot"><span>↑ ↓ · Enter</span><kbd>Esc</kbd></div></dialog>`;
-}
+const schemaType = project => project && project.category === 'games' ? 'VideoGame' : 'SoftwareApplication';
+const applicationCategory = project => ({ 'creative-tools': 'DesignApplication', utilities: 'UtilitiesApplication', media: 'MultimediaApplication', games: 'GameApplication' })[project.category] || 'MultimediaApplication';
+
 function page(locale, path, title, description, content, project) {
-  const schema = project ? { '@context': 'https://schema.org', '@type': project.category === 'games' ? 'VideoGame' : 'SoftwareApplication', name: project.name, description, applicationCategory: project.category === 'creative-tools' ? 'DesignApplication' : 'MultimediaApplication', url: origin + `/${locale}${path}`, codeRepository: project.links.source, ...(project.release ? { softwareVersion: project.release.version } : {}) } : { '@context': 'https://schema.org', '@type': 'Organization', name: 'WASD.Studio', url: origin, sameAs: ['https://github.com/wasd-lat'], description };
-  return `<!doctype html><html lang="${locale}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><title>${e(title)} · WASD.Studio</title><meta name="description" content="${e(description)}"><link rel="canonical" href="${origin}/${locale}${path}">${locales.map(l => `<link rel="alternate" hreflang="${l}" href="${origin}/${l}${path}">`).join('')}<link rel="alternate" hreflang="x-default" href="${origin}/en${path}"><meta property="og:type" content="website"><meta property="og:title" content="${e(title)} · WASD.Studio"><meta property="og:description" content="${e(description)}"><meta property="og:url" content="${origin}/${locale}${path}"><meta property="og:site_name" content="WASD.Studio"><meta property="og:locale" content="${locale === 'en' ? 'en_US' : 'pt_BR'}"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="${e(title)} · WASD.Studio"><meta name="twitter:description" content="${e(description)}"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><script src="/theme.js"></script><link rel="stylesheet" href="/styles.css">${jsonScript(schema)}<script type="module" src="/client.js"></script></head><body data-page="${path === '/' ? 'home' : 'inner'}" data-locale="${locale}" ${project ? `data-project="${project.slug}"` : ''}>${nav(locale, path)}<main id="main">${content}</main>${footer(locale)}${palette(locale)}<div class="sr-only" id="announcer" aria-live="polite"></div></body></html>`;
-}
-const photoArt = locale => `<svg class="photo-art" viewBox="0 0 640 450" role="img" aria-label="${local(locale, 'Illustrated mountain landscape', 'Paisagem de montanhas ilustrada')}" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="450" fill="#d1deda"/><circle cx="472" cy="104" r="47" fill="#f3d2a0"/><path d="M0 331L149 150L241 252L346 116L513 318L640 201V450H0Z" fill="#9cb3ac"/><path d="M149 150L113 219L161 205L189 195M346 116L295 201L337 183L367 181L394 192" fill="#eef0df"/><path d="M0 357L187 265L325 343L502 232L640 319V450H0Z" fill="#54766e"/><path d="M0 414L152 365L280 410L410 328L640 395V450H0Z" fill="#2e4d43"/><path d="M245 450L312 368L367 368L331 450Z" fill="#d0b789"/></svg>`;
-const mediaArt = locale => `<div class="media-art" aria-label="${local(locale, 'HummSuite components', 'Componentes HummSuite')}"><div class="media-disc"><span>h</span></div><div class="media-wave" aria-hidden="true">${Array.from({ length: 24 }, (_, i) => `<i style="--bar:${18 + (i * 17 % 53)}px"></i>`).join('')}</div><div class="media-tags"><span>HummTube</span><span>HummIPTV</span><span>HummMusic</span></div></div>`;
-function projectArt(p, locale) {
-  const image = p.images?.[0];
-  if (image) return `<img src="${e(image.src)}" alt="${e(image.alt[locale])}" width="${image.width}" height="${image.height}" loading="lazy" decoding="async">`;
-  if (p.capabilities.experience === 'shape-to-asset') return plantSvg({ label: p.name });
-  if (p.capabilities.experience === 'photo-viewer') return photoArt(locale);
-  if (p.capabilities.experience === 'media-suite') return mediaArt(locale);
-  return `<div class="project-monogram" aria-hidden="true">${e(p.name.slice(0, 2))}</div>`;
-}
-function projectRow(p, locale, i) {
-  const c = t(locale);
-  return `<article class="project-row" data-category="${p.category}" style="--project-accent:${p.accent}"><div class="project-number">0${i + 1}</div><div class="project-row-body"><div class="project-meta"><span>${e(p.category.replaceAll('-', ' / '))}</span><span class="status"><i></i>${e(p.stage[locale])}</span></div><h2><a href="${projectPath(locale, p.slug)}">${p.name} ${arrow}</a></h2><p class="row-tagline">${e(p.tagline[locale])}</p><p>${e(p.description[locale])}</p><div class="tech">${p.technologies.map(x => `<span>${e(x)}</span>`).join('')}</div><div class="row-links">${button(projectPath(locale, p.slug), c.explore, 'small')}${button(p.links.source, 'GitHub', 'small ghost')}</div></div><a class="project-row-art ${p.slug}" href="${projectPath(locale, p.slug)}" aria-label="${p.name}">${projectArt(p, locale)}</a></article>`;
-}
-function garden(locale) {
-  const c = t(locale);
-  return `<section id="garden" class="garden-section"><div class="garden-heading"><div><p class="eyebrow">${c.garden}</p><p>${c.gardenNote}</p></div><button class="button ghost" id="invite">${c.invite}<span aria-hidden="true">＋</span></button></div><div class="safe-zone" data-safe-zone aria-label="${c.gardenLocal}"><div class="floor-grid" aria-hidden="true"></div><div class="floor-prop flower-prop" aria-hidden="true">✿</div><div class="floor-prop cube-prop" aria-hidden="true"></div><div class="portal" aria-hidden="true"></div><div class="visitors" aria-hidden="true"></div></div><div class="garden-caption"><span>Petunia Garden / 2D → shapes → 3D</span><span>${c.gardenLocal} <span id="visitor-count">0</span></span></div></section>`;
-}
-function home(locale) {
-  return guildHero(locale) + guildStory(locale, projectArt, garden);
-}
-function explorer(locale) {
-  const c = t(locale);
-  return `<section class="page-heading"><p class="eyebrow">WASD.STUDIO / ${c.projects.toUpperCase()}</p><h1>${c.projectIntro}</h1><p>${c.projectBody}</p></section><section class="explorer"><div class="filter-bar" role="group" aria-label="${c.filters}">${[['all', c.categoryAll], ['creative-tools', c.categoryCreative], ['utilities', c.categoryUtility], ['media', c.categoryMedia]].map(([id, name]) => `<button data-filter="${id}" aria-pressed="${id === 'all'}">${name}</button>`).join('')}<span class="project-total">${String(projects.length).padStart(2, '0')} / ${c.projects}</span></div>${projects.map((p, i) => projectRow(p, locale, i)).join('')}<p id="filter-empty" hidden>${c.empty}</p></section>`;
-}
-function demo(locale) {
-  const c = t(locale);
-  return `<section class="demo-section" id="experience"><div class="demo-intro"><p class="eyebrow">${c.experience}</p><h2>${c.experienceTitle}</h2><p>${c.experienceBody}</p></div><div class="demo-shell" data-demo><div class="demo-tabs" role="tablist" aria-label="${c.experience}">${['draw', 'poly', 'paint', 'uv'].map((mode, i) => `<button role="tab" id="tab-${mode}" aria-controls="workspace-panel" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-workspace="${mode}"><span>0${i + 1}</span>${mode.toUpperCase()}${mode === 'uv' ? '<small>↳ PAINT</small>' : ''}</button>`).join('')}</div><div class="demo-body"><div class="demo-viewport"><div class="viewport-top"><span><i class="tiny-flower">✿</i> little-plant.petunia</span><span id="mode-label">DRAW / shape</span></div><div class="view-controls" role="group" aria-label="${c.view}">${[['silhouette', c.silhouette], ['solid', c.solid], ['wire', c.wire], ['material', c.material]].map(([mode, name]) => `<button data-view="${mode}" aria-pressed="${mode === 'silhouette'}">${name}</button>`).join('')}</div><div id="plant-view">${plantSvg({ mode: 'silhouette', guides: true, label: c.experienceTitle.replaceAll('<br>', ' ') })}</div><div id="uv-view" hidden>${uvSvg(false, Array(5).fill('#b58cff'), -1, c.uvTitle)}</div><div class="viewport-bottom"><span id="demo-hint">${c.drawTitle}</span><span>SVG / 0 WebGL</span></div></div><div class="inspector" id="workspace-panel" role="tabpanel" tabindex="0" aria-labelledby="tab-draw"><span class="eyebrow">CONTEXT / <span id="context-mode">DRAW</span></span><h3 id="context-title">${c.drawTitle}</h3><p id="context-body">${c.drawBody}</p><div class="workspace-controls" data-controls="draw"><label for="roundness">${c.shape}<output id="roundness-output">50</output></label><input id="roundness" type="range" min="0" max="100" value="50"><label class="check-label"><input id="guides" type="checkbox" checked>${c.shapes}</label></div><div class="workspace-controls" data-controls="poly" hidden><label for="depth">${c.depth}<output id="depth-output">50</output></label><input id="depth" type="range" min="0" max="100" value="50"></div><div class="workspace-controls" data-controls="paint" hidden><p class="control-label">${c.color}</p><div class="swatches" role="group" aria-label="${c.color}">${['#b58cff', '#eb9e86', '#91c9b3', '#dfd497'].map((color, i) => `<button data-color="${color}" aria-label="${local(locale, ['Violet', 'Coral', 'Mint', 'Sand'][i], ['Violeta', 'Coral', 'Menta', 'Areia'][i])}" aria-pressed="${i === 0}" style="--swatch:${color}"></button>`).join('')}</div><label class="check-label"><input id="paint-layer" type="checkbox" checked>${c.layers}</label><p class="hint">${c.paintHint}</p><div id="petal-controls" class="petal-controls" role="group" aria-label="${c.color}">${Array.from({length:5},(_,i)=>`<button data-petal-button="${i}">${local(locale,'Petal','Pétala')} ${i+1}</button>`).join('')}</div></div><div class="workspace-controls" data-controls="uv" hidden><button class="button violet" id="pack">${c.pack}<span aria-hidden="true">↗</span></button><p class="hint">${c.uvHint}</p><div class="petal-controls" role="group" aria-label="${c.uvTitle}">${Array.from({length:5},(_,i)=>`<button data-island-button="${i}" aria-pressed="false">${local(locale,'Island','Ilha')} ${i+1}</button>`).join('')}</div></div><div class="inspector-parts"><span>PARTS</span><div><i class="part-dot"></i>Little plant <span>01</span></div></div><button class="text-button" id="reset-demo">↺ ${c.reset}</button></div></div></div><p class="demo-note">${c.demoNote}</p><noscript><p>${local(locale,'Enable JavaScript to interact with the study. The project information and all navigation remain available below.','Ative JavaScript para interagir com o estudo. As informações do projeto e a navegação continuam disponíveis abaixo.')}</p></noscript></section>`;
-}
-function detail(p, locale) {
-  const c = t(locale);
-  const links = `${button(p.links.source, 'GitHub', 'ghost')}${button(p.links.docs, c.docs, 'ghost')}${p.release ? button(p.release.url, c.releases) : button(p.links.roadmap, c.roadmap, 'ghost')}`;
-  const hero = `<section class="project-heading ${p.slug}" style="--project-accent:${p.accent}"><a class="back-link" href="/${locale}/projects/">← ${c.back}</a><div class="project-meta"><span>${p.category.replaceAll('-', ' / ')}</span><span class="status"><i></i>${p.stage[locale]}</span></div><h1>${p.name}<span aria-hidden="true">${p.slug === 'petunia3d' ? '✳' : p.slug === 'photoshow' ? '◒' : '♫'}</span></h1><h2>${p.tagline[locale]}</h2><p>${p.description[locale]}</p><div class="project-hero-links">${links}</div><div class="tech">${p.technologies.map(x => `<span>${x}</span>`).join('')}</div></section>`;
-  const visual = p.capabilities.experience === 'shape-to-asset' ? demo(locale) : p.capabilities.experience === 'photo-viewer' ? `<section class="photo-study"><div class="photo-study-toolbar"><span>${c.photoLabel}</span><div><button data-photo="rotate">${c.rotate} ↻</button><button data-photo="crop" aria-pressed="false">${c.crop} ⌗</button><button data-photo="reset">${c.photoReset} ↺</button></div></div><div class="photo-frame"><div id="photo-landscape">${photoArt(locale)}</div><div class="crop-guide" hidden aria-hidden="true"></div></div><p>${c.photoHint}</p></section>` : p.capabilities.experience === 'media-suite' ? `<section class="suite-overview"><p class="eyebrow">${c.mediaLabel}</p>${mediaArt(locale)}</section>` : `<section class="project-showcase ${e(p.pageStyle || 'editorial')}" style="--project-accent:${p.accent}">${projectArt(p, locale)}</section>`;
-  return `${hero}${visual}<section class="product-info" id="project-info"><div class="section-bar"><p class="eyebrow">${c.actual}</p><span>${c.capabilities}</span></div><div class="feature-list">${p.features.map((f, i) => `<article><span class="feature-index">0${i + 1}</span><h3>${f.title[locale]}</h3><p>${f.body[locale]}</p></article>`).join('')}</div><aside class="status-note"><div><span class="eyebrow">${c.status}</span><h3>${p.stage[locale]}</h3></div><p>${p.note[locale]}</p></aside><div class="resource-links">${button(p.links.docs, c.docs, 'ghost')}${button(p.links.roadmap, c.roadmap, 'ghost')}${button(p.links.changelog, c.changelog, 'ghost')}</div></section><section class="next-project"><span>${c.allProjects}</span>${projects.filter(x => x.slug !== p.slug).map(x => `<a href="${projectPath(locale, x.slug)}">${x.name} ${arrow}</a>`).join('')}</section>`;
+    const schema = project
+        ? { '@context': 'https://schema.org', '@type': schemaType(project), name: project.name, description, applicationCategory: applicationCategory(project), url: `${site}/${locale}${path}`, codeRepository: project.links.source, ...(project.release ? { softwareVersion: project.release.version } : {}) }
+        : { '@context': 'https://schema.org', '@type': 'Organization', name: 'WASD.Studio', url: origin, sameAs: ['https://github.com/raillen'], description };
+    return `<!doctype html><html lang="${locale}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>${e(title)} · WASD.Studio</title><meta name="description" content="${e(description)}"><link rel="canonical" href="${site}/${locale}${path}">${locales.map(item => `<link rel="alternate" hreflang="${item}" href="${site}/${item}${path}">`).join('')}<link rel="alternate" hreflang="x-default" href="${site}/en${path}"><meta property="og:type" content="website"><meta property="og:title" content="${e(title)} · WASD.Studio"><meta property="og:description" content="${e(description)}"><meta property="og:url" content="${site}/${locale}${path}"><meta property="og:site_name" content="WASD.Studio"><meta property="og:locale" content="${locale === 'en' ? 'en_US' : 'pt_BR'}"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="${e(title)} · WASD.Studio"><meta name="twitter:description" content="${e(description)}"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/styles.css">${jsonScript(schema)}<script type="module" src="/client.js"></script></head><body data-locale="${locale}"${project ? ` data-project="${project.slug}"` : ''}>${nav(locale, path)}<main id="main">${content}</main>${footer(locale, path)}${palette(locale)}<div class="sr-only" id="announcer" aria-live="polite"></div></body></html>`;
 }
 
-await rm(out, { recursive: true, force: true }); await mkdir(out, { recursive: true });
+await rm(out, { recursive: true, force: true });
+await mkdir(out, { recursive: true });
 await cp(new URL('../public/', import.meta.url), out, { recursive: true });
-const css = await readFile(new URL('../src/styles.css', import.meta.url), 'utf8') + '\n' + await readFile(new URL('../src/guild.css', import.meta.url), 'utf8');
-await writeFile(new URL('styles.css', out), css);
+const styles = await readFile(new URL('../src/styles.css', import.meta.url), 'utf8');
+await writeFile(new URL('styles.css', out), base ? styles.replaceAll("url('/", `url('${base}/`) : styles);
 const bundle = await build({ entryPoints: ['src/client.ts'], outdir: 'dist', bundle: true, splitting: true, format: 'esm', minify: true, target: 'es2022', chunkNames: 'chunks/[name]-[hash]', metafile: true, legalComments: 'external', logLevel: 'warning' });
 await writeFile(new URL('bundle-stats.json', out), JSON.stringify(bundle.metafile, null, 2));
+
 const routes = [];
+const sitemapPaths = [];
 for (const locale of locales) {
-  const c = t(locale);
-  const pages = [{ path: '/', title: local(locale, 'A guild to build worlds.', 'Uma guilda para criar mundos.'), description: c.intro, content: home(locale) }, { path: '/projects/', title: c.projects, description: c.projectBody, content: explorer(locale) }, ...projects.map(p => ({ path: `/projects/${p.slug}/`, title: p.name, description: p.description[locale], content: detail(p, locale), project: p }))];
-  for (const item of pages) { const dir = new URL(`${locale}${item.path}`, out); await mkdir(dir, { recursive: true }); await writeFile(new URL('index.html', dir), page(locale, item.path, item.title, item.description, item.content, item.project)); routes.push(`/${locale}${item.path}`); }
-  const notFound = `<section class="not-found"><span class="error-code">404 / OUT OF BOUNDS</span><h1>${c.notFound}</h1><p>${c.notFoundBody}</p>${button(`/${locale}/`, c.home)}</section>`;
-  await writeFile(new URL(`${locale}/404.html`, out), page(locale, '/404/', '404', c.notFoundBody, notFound).replace('<meta name="description"', '<meta name="robots" content="noindex"><meta name="description"'));
+    const c = t(locale);
+    const pages = [
+        { path: '/', title: c.eyebrow, description: c.intro, content: home(locale) },
+        { path: '/projects/', title: c.projects, description: c.projectBody, content: explorer(locale) },
+        ...projects.map(project => ({ path: `/projects/${project.slug}/`, title: project.name, description: project.description[locale], content: detail(project, locale), project }))
+    ];
+    for (const item of pages) {
+        const directory = new URL(`${locale}${item.path}`, out);
+        await mkdir(directory, { recursive: true });
+        await writeFile(new URL('index.html', directory), withBase(page(locale, item.path, item.title, item.description, item.content, item.project), base));
+        routes.push(`/${locale}${item.path}`);
+        sitemapPaths.push(item.path);
+    }
+    const content = notFound(locale);
+    const html = withBase(page(locale, '/404/', '404', c.notFoundBody, content), base).replace('<meta name="description"', '<meta name="robots" content="noindex"><meta name="description"');
+    await writeFile(new URL(`${locale}/404.html`, out), html);
 }
 await cp(new URL('en/404.html', out), new URL('404.html', out));
-await writeFile(new URL('robots.txt', out), `User-agent: *\nAllow: /\nDisallow: /en/404\nDisallow: /pt-BR/404\nSitemap: ${origin}/sitemap.xml\n`);
-await writeFile(new URL('sitemap.xml', out), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${routes.map(route => { const path = route.replace(/^\/(en|pt-BR)/, ''); return `<url><loc>${origin}${route}</loc>${locales.map(locale => `<xhtml:link rel="alternate" hreflang="${locale}" href="${origin}/${locale}${path}"/>`).join('')}</url>`; }).join('')}</urlset>`);
+await writeFile(new URL('robots.txt', out), `User-agent: *\nAllow: /\nDisallow: /en/404\nDisallow: /pt-BR/404\nSitemap: ${site}/sitemap.xml\n`);
+await writeFile(new URL('sitemap.xml', out), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${[...new Set(sitemapPaths)].map(path => locales.map(locale => `<url><loc>${site}/${locale}${path}</loc>${locales.map(item => `<xhtml:link rel="alternate" hreflang="${item}" href="${site}/${item}${path}"/>`).join('')}</url>`).join('')).join('')}</urlset>`);
 const csp = `default-src 'self'; script-src 'self' ${[...hashes].join(' ')}; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; upgrade-insecure-requests`;
 // Serve assets on each request origin; domain redirects belong in Vercel's domain settings.
 const config = { $schema: 'https://openapi.vercel.sh/vercel.json', framework: null, installCommand: 'npm ci --ignore-scripts --include=dev', buildCommand: 'npm run build', outputDirectory: 'dist', cleanUrls: true, trailingSlash: true, redirects: [{ source: '/', destination: '/en/', permanent: false }, { source: '/projects/:path*', destination: '/en/projects/:path*', permanent: true }], headers: [{ source: '/(.*)', headers: [{ key: 'Content-Security-Policy', value: csp }, { key: 'X-Content-Type-Options', value: 'nosniff' }, { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' }, { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' }] }, { source: '/(.*).(js|css|svg)', headers: [{ key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' }] }] };
 await writeFile(new URL('../vercel.json', import.meta.url), JSON.stringify(config, null, 2) + '\n');
-await writeFile(new URL('build-manifest.json', out), JSON.stringify({ routes, generatedAt: new Date().toISOString(), presence: 'local-simulation' }, null, 2));
-console.log(`Built ${routes.length} static routes. No server runtime. Canonical: ${origin}`);
+await writeFile(new URL('build-manifest.json', out), JSON.stringify({ routes, generatedAt: new Date().toISOString() }, null, 2));
+console.log(`Built ${routes.length} static routes. No server runtime. Canonical: ${site}`);

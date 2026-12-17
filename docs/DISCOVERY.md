@@ -2,7 +2,7 @@
 
 ## Petunia3D
 
-Repositório: https://github.com/wasd-lat/petunia3d
+Repositório: https://github.com/raillen/petunia3d
 
 - `PROJECT_STATE.md`, atualizado em 30/09: frontend de produção Slint, egui legado; conformidade visual/manual ainda em revisão. Alegações históricas de Waves 0–10 completas não certificam a interface atual.
 - ADR 007, de 29/09: DRAW/POLY substituem MODEL; gramática comum ToolSession; Parts integra Inspector; Blender.svg é histórico.
@@ -13,7 +13,7 @@ Repositório: https://github.com/wasd-lat/petunia3d
 
 ## PhotoShow
 
-Repositório: https://github.com/wasd-lat/photoshow
+Repositório: https://github.com/raillen/photoshow
 
 - README: visualizador nativo Rust/egui com edição leve, crop, rotate, undo/redo e arquivos locais.
 - `PROJECT_STATE.md`: P01 de confiabilidade, performance e arquitetura; medições de RSS/frame-time reais e smoke de instalação permanecem pendentes.
@@ -22,7 +22,7 @@ Repositório: https://github.com/wasd-lat/photoshow
 
 ## HummSuite
 
-Repositório: https://github.com/wasd-lat/hummsuite
+Repositório: https://github.com/raillen/hummsuite
 
 - README: Go/Wails v3/Svelte/SQLite; HummTube, HummIPTV e HummMusic independentes, bibliotecas compartilhadas sem banco/keyring/RPC comum.
 - Código: `cmd/hummtube`, `cmd/hummiptv`, `cmd/hummmusic` presentes; nomes `nano*` mantidos para compatibilidade.
