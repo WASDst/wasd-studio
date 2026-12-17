@@ -23,7 +23,7 @@ jobs:
       - run: npm run verify
       - run: npm run build
         env:
-          SITE_URL: https://raillen.com
+          SITE_URL: https://wasdst.github.io
           BASE_PATH: /wasd-studio
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
