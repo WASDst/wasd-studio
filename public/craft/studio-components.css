@@ -1,0 +1,275 @@
+.wasdcraft-bar,
+.wasdcraft-inspector,
+.wasdcraft-toolbar,
+.wasdcraft-dialog-card,
+.wasdcraft-section {
+  color: var(--wasdcraft-ink);
+  font-family: var(--wasdcraft-font);
+}
+
+.wasdcraft-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wasdcraft-gap);
+  flex-shrink: 0;
+  min-block-size: var(--wasdcraft-bar-height);
+  padding-inline: var(--wasdcraft-gutter);
+  background: var(--wasdcraft-surface);
+  border-block-end: 1px solid var(--wasdcraft-line);
+}
+
+.wasdcraft-bar[hidden] { display: none; }
+
+.wasdcraft-brand-mark {
+  background: var(--wasdcraft-selected);
+  color: var(--wasdcraft-accent-ink);
+  border-radius: var(--wasdcraft-radius);
+  box-shadow: none;
+}
+
+.wasdcraft-primary,
+.wasdcraft-bar .wasdcraft-primary {
+  min-block-size: var(--wasdcraft-control);
+  padding-inline: var(--wasdcraft-gutter);
+  border: 1px solid transparent;
+  border-radius: var(--wasdcraft-radius);
+  background: var(--wasdcraft-primary);
+  color: var(--wasdcraft-on-primary);
+  font: 650 0.75rem/1.2 var(--wasdcraft-font);
+  white-space: nowrap;
+  box-shadow: none;
+}
+
+.wasdcraft-primary:hover:not(:disabled) {
+  background: var(--wasdcraft-primary-hover);
+  color: var(--wasdcraft-on-primary);
+}
+
+.wasdcraft-primary:disabled { opacity: 0.55; }
+
+.wasdcraft-bar-actions > button:not(.wasdcraft-primary),
+.wasdcraft-bar-actions > div > button:not(.wasdcraft-primary) {
+  border-color: var(--wasdcraft-line);
+  border-radius: var(--wasdcraft-radius);
+  background: var(--wasdcraft-field);
+  box-shadow: none;
+}
+
+.wasdcraft-bar-actions > button:not(.wasdcraft-primary):hover,
+.wasdcraft-bar-actions > div > button:not(.wasdcraft-primary):hover {
+  background: var(--wasdcraft-hover);
+}
+
+@media (max-width: 520px) {
+  .wasdcraft-bar .wasdcraft-primary {
+    justify-content: center;
+    min-inline-size: var(--wasdcraft-control);
+    padding-inline: 0.375rem;
+  }
+
+  .wasdcraft-action-label { display: none; }
+}
+
+.wasdcraft-inspector {
+  background: var(--wasdcraft-panel);
+  border-inline-start-color: var(--wasdcraft-line);
+}
+
+.wasdcraft-panel-heading,
+.wasdcraft-tabs {
+  background: var(--wasdcraft-surface);
+  border-block-end: 1px solid var(--wasdcraft-line);
+}
+
+.wasdcraft-panel-heading :is(h1, h2, h3) { color: var(--wasdcraft-ink); }
+.wasdcraft-panel-heading p { color: var(--wasdcraft-muted); }
+.wasdcraft-panel-body { background: var(--wasdcraft-panel); }
+
+.wasdcraft-tabs [role="tab"] {
+  min-block-size: 2.5rem;
+  border-block-end: 2px solid transparent;
+  border-radius: 0;
+  color: var(--wasdcraft-muted);
+  background: transparent;
+  font-weight: 650;
+}
+
+.wasdcraft-tabs [role="tab"]:hover { background: var(--wasdcraft-hover); }
+
+.wasdcraft-tabs [role="tab"][aria-selected="true"] {
+  background: var(--wasdcraft-selected);
+  color: var(--wasdcraft-accent-ink);
+  border-block-end-color: var(--wasdcraft-accent);
+}
+
+.wasdcraft-tabs [role="tab"][data-tab-has-error="true"] { color: var(--wasdcraft-danger); }
+
+.wasdcraft-toolbar,
+.wasdcraft-dialog-card,
+.wasdcraft-section {
+  border: 1px solid var(--wasdcraft-line);
+  background: var(--wasdcraft-surface);
+  border-radius: var(--wasdcraft-panel-radius);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.wasdcraft-toolbar button:hover { background: var(--wasdcraft-hover); }
+.wasdcraft-toolbar button[aria-pressed="true"] {
+  background: var(--wasdcraft-selected);
+  color: var(--wasdcraft-accent-ink);
+}
+
+.wasdcraft-dialog::backdrop { background: var(--wasdcraft-backdrop); }
+
+.wasdcraft-field,
+.wasdcraft-inspector :is(input[type="number"], input[type="search"], select) {
+  accent-color: var(--wasdcraft-accent);
+  background: var(--wasdcraft-field);
+  color: var(--wasdcraft-ink);
+  border-color: var(--wasdcraft-line);
+  border-radius: var(--wasdcraft-radius);
+}
+
+.wasdcraft-inspector input[type="range"] { accent-color: var(--wasdcraft-accent); }
+.wasdcraft-inspector [aria-invalid="true"] { border-color: var(--wasdcraft-danger); }
+
+:is(.wasdcraft-bar, .wasdcraft-inspector, .wasdcraft-toolbar, .wasdcraft-dialog-card) :focus-visible,
+.wasdcraft-primary:focus-visible {
+  outline: 2px solid var(--wasdcraft-accent);
+  outline-offset: 2px;
+}
+
+:root[data-wasdcraft-studio] {
+  --wasdcraft-accent: var(--wasdcraft-identity);
+  --wasdcraft-accent-ink: var(--wasdcraft-identity);
+  --wasdcraft-selected: color-mix(in srgb, var(--wasdcraft-identity) 13%, var(--wasdcraft-surface));
+}
+
+:root[data-wasdcraft-studio]:not(:is(.dark, [data-theme="dark"], [data-theme="escuro"])) {
+  --wasdcraft-accent-fill: var(--wasdcraft-identity);
+  --wasdcraft-accent-hover: color-mix(in srgb, var(--wasdcraft-identity) 85%, black);
+}
+
+:root[data-wasdcraft-studio] .wasdcraft-bar {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  align-content: center;
+  align-items: center;
+  column-gap: var(--wasdcraft-gutter);
+  block-size: auto;
+  padding: 0.375rem var(--wasdcraft-gutter);
+  flex: 0 0 auto;
+}
+
+.wasdcraft-identity { display: contents; }
+:root[data-wasdcraft-studio] .wasdcraft-bar-actions {
+  grid-column: 3;
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  gap: 0.375rem;
+  min-inline-size: 0;
+}
+.wasdcraft-telemetry {
+  min-inline-size: 0;
+  grid-column: 2;
+}
+.wasdcraft-telemetry dl {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  inline-size: min(100%, 26rem);
+  margin: 0 auto;
+  font: 600 0.75rem/1.2 var(--wasdcraft-font);
+  font-variant-numeric: tabular-nums;
+}
+.wasdcraft-telemetry dl > div {
+  min-inline-size: 0;
+  padding: 0.125rem 0.375rem;
+  border-inline-start: 1px solid var(--wasdcraft-line);
+  display: grid;
+  gap: 0.125rem;
+}
+.wasdcraft-telemetry dt {
+  color: var(--wasdcraft-muted);
+  font-weight: 500;
+  font-size: 0.65rem;
+  white-space: nowrap;
+}
+.wasdcraft-telemetry dd {
+  color: var(--wasdcraft-ink);
+  margin: 0;
+  white-space: nowrap;
+}
+.wasdcraft-telemetry dl > div:last-child dd { color: var(--wasdcraft-accent-ink); }
+
+@media (max-width: 1150px) {
+  :root[data-wasdcraft-studio] .wasdcraft-bar { grid-template-columns: minmax(0, 1fr) max-content; row-gap: 0.375rem; }
+  :root[data-wasdcraft-studio] .wasdcraft-bar-actions { grid-column: 2; grid-row: 1; }
+  .wasdcraft-telemetry { grid-column: 1 / -1; grid-row: 2; border-block-start: 1px solid var(--wasdcraft-line); padding-block-start: 0.375rem; }
+  .wasdcraft-telemetry dl { margin-inline: 0; }
+}
+/* Characters has the widest action cluster, so wrap telemetry earlier to avoid label crowding with the Poppy button. */
+@media (max-width: 1360px) {
+  :root[data-wasdcraft-studio="characters"] .wasdcraft-bar { grid-template-columns: minmax(0, 1fr) max-content; row-gap: 0.375rem; }
+  :root[data-wasdcraft-studio="characters"] .wasdcraft-bar-actions { grid-column: 2; grid-row: 1; }
+  :root[data-wasdcraft-studio="characters"] .wasdcraft-telemetry { grid-column: 1 / -1; grid-row: 2; border-block-start: 1px solid var(--wasdcraft-line); padding-block-start: 0.375rem; }
+  :root[data-wasdcraft-studio="characters"] .wasdcraft-telemetry dl { margin-inline: 0; }
+}
+@media (max-width: 520px) {
+  :root[data-wasdcraft-studio] .wasdcraft-bar { column-gap: 0.25rem; padding-inline: 0.5rem; }
+  :root[data-wasdcraft-studio] .wasdcraft-bar-actions { gap: 0.25rem; }
+  .wasdcraft-telemetry dl > div { padding-inline: 0.25rem; }
+  .wasdcraft-telemetry dt { font-size: 0.625rem; }
+  .wasdcraft-telemetry dd { font-size: 0.6875rem; }
+}
+
+:root[data-wasdcraft-studio] .wasdcraft-inspector {
+  inline-size: min(var(--wasdcraft-inspector-width), 100vw);
+  border-inline-start: 1px solid var(--wasdcraft-line);
+  color: var(--wasdcraft-ink);
+}
+:root[data-wasdcraft-studio] .wasdcraft-inspector .wasdcraft-panel-heading {
+  box-sizing: border-box;
+  min-block-size: 4.25rem;
+  padding: 0.75rem 0.875rem;
+  border-color: var(--wasdcraft-line);
+  background: var(--wasdcraft-surface);
+}
+:root[data-wasdcraft-studio] .wasdcraft-tabs {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  grid-template-columns: none;
+  padding: 0;
+  gap: 0;
+}
+:root[data-wasdcraft-studio] .wasdcraft-tabs [role="tab"] {
+  display: flex;
+  min-inline-size: 0;
+  min-block-size: 3.125rem;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.1875rem 0.3125rem;
+  background: transparent;
+  border: 0;
+  border-block-end: 2px solid transparent;
+  border-radius: 0;
+  color: var(--wasdcraft-muted);
+  font: 650 0.6875rem/1.15 var(--wasdcraft-font);
+  text-align: center;
+}
+:root[data-wasdcraft-studio] .wasdcraft-tabs [role="tab"]:hover { background: var(--wasdcraft-hover); }
+:root[data-wasdcraft-studio] .wasdcraft-tabs [role="tab"][aria-selected="true"] {
+  background: var(--wasdcraft-selected);
+  color: var(--wasdcraft-accent-ink);
+  border-block-end-color: var(--wasdcraft-accent);
+}
+:root[data-wasdcraft-studio] .wasdcraft-tabs [role="tab"][data-tab-has-error="true"] { color: var(--wasdcraft-danger); }
+:root[data-wasdcraft-studio] .wasdcraft-inspector :is(.wasdcraft-panel-body, [role="tabpanel"]:not([hidden])) {
+  background: var(--wasdcraft-panel);
+}

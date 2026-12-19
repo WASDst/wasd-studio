@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WASDcraft — Estúdios 3D</title>
+    <meta
+      name="description"
+      content="Menu principal da suíte WASDcraft: sete estúdios procedurais 3D no navegador."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230f6858%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%227%22%20y%3D%227%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221.5%22%2F%3E%3Crect%20x%3D%2218%22%20y%3D%227%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221.5%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2218%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221.5%22%2F%3E%3Crect%20x%3D%2218%22%20y%3D%2218%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221.5%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"
+    />
+    <link rel="stylesheet" href="./studio-theme.css" />
+    <link rel="stylesheet" href="./studio-components.css" />
+    <script src="./theme-init.js"></script>
+    <style>
+      :root {
+        --suite-max: 78rem;
+        --suite-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+        --card-shadow:
+          0 1px 2px rgb(15 23 42 / 6%),
+          0 12px 28px -12px rgb(15 23 42 / 14%);
+      }
+
+      :root.dark {
+        --card-shadow:
+          0 1px 2px rgb(0 0 0 / 40%),
+          0 16px 36px -14px rgb(0 0 0 / 55%);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        min-block-size: 100%;
+      }
+
+      body {
+        position: relative;
+        margin: 0;
+        min-block-size: 100dvh;
+        display: flex;
+        flex-direction: column;
+        background-color: var(--wasdcraft-workspace);
+        background-image:
+          radial-gradient(ellipse 75% 55% at 50% 0%, color-mix(in srgb, var(--wasdcraft-accent) 9%, transparent), transparent 70%),
+          radial-gradient(circle at 85% 90%, color-mix(in srgb, #235b95 7%, transparent), transparent 45%);
+        color: var(--wasdcraft-ink);
+        font-family: var(--wasdcraft-font);
+        line-height: 1.45;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* Subtle viewport floor dot grid fading toward edges */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background-image: radial-gradient(color-mix(in srgb, var(--wasdcraft-muted) 26%, transparent) 1px, transparent 1px);
+        background-size: 24px 24px;
+        -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 42%, black 25%, transparent 90%);
+        mask-image: radial-gradient(ellipse 80% 75% at 50% 42%, black 25%, transparent 90%);
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--wasdcraft-accent);
+        outline-offset: 3px;
+      }
+
+      /* Minimal studio top bar */
+      .suite-bar {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 30;
+        background: color-mix(in srgb, var(--wasdcraft-surface) 90%, transparent);
+        backdrop-filter: blur(10px);
+      }
+
+      .suite-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5625rem;
+        color: var(--wasdcraft-ink);
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 0.9375rem;
+        letter-spacing: -0.02em;
+      }
+
+      .suite-brand-mark {
+        display: grid;
+        place-items: center;
+        inline-size: 30px;
+        block-size: 30px;
+        border-radius: 7px;
+      }
+
+      .suite-bar-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .poppy-trigger {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        min-block-size: var(--wasdcraft-control);
+        padding-inline: 0.6875rem;
+        border: 1px solid color-mix(in srgb, #be123c 28%, var(--wasdcraft-line));
+        border-radius: 999px;
+        background: color-mix(in srgb, #be123c 8%, var(--wasdcraft-surface));
+        color: #be123c;
+        font: 650 0.75rem/1 var(--wasdcraft-font);
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background-color 140ms ease;
+      }
+
+      .poppy-trigger:hover {
+        background: color-mix(in srgb, #be123c 14%, var(--wasdcraft-surface));
+      }
+
+      :root.dark .poppy-trigger {
+        border-color: color-mix(in srgb, #fb7185 38%, var(--wasdcraft-line));
+        background: color-mix(in srgb, #fb7185 14%, var(--wasdcraft-surface));
+        color: #fb7185;
+      }
+
+      .theme-btn {
+        display: inline-grid;
+        place-items: center;
+        inline-size: var(--wasdcraft-control);
+        block-size: var(--wasdcraft-control);
+        padding: 0;
+        border: 1px solid var(--wasdcraft-line);
+        border-radius: var(--wasdcraft-radius);
+        background: var(--wasdcraft-field);
+        color: var(--wasdcraft-ink);
+        cursor: pointer;
+        transition: background-color 140ms ease, border-color 140ms ease;
+      }
+
+      .theme-btn:hover {
+        background: var(--wasdcraft-hover);
+      }
+
+      .theme-btn svg {
+        inline-size: 0.9375rem;
+        block-size: 0.9375rem;
+      }
+
+      .icon-sun { display: none; }
+      :root.dark .icon-moon { display: none; }
+      :root.dark .icon-sun { display: block; }
+
+      /* Main launcher stage */
+      .suite-main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        inline-size: min(100%, var(--suite-max));
+        margin-inline: auto;
+        padding: clamp(1.25rem, 3vw, 2.25rem) clamp(1rem, 3vw, 1.75rem) clamp(1.75rem, 3.5vw, 2.75rem);
+      }
+
+      .suite-heading {
+        margin-block-end: clamp(1.125rem, 2.2vw, 1.625rem);
+        text-align: center;
+      }
+
+      .suite-heading h1 {
+        margin: 0;
+        font-size: clamp(1.75rem, 3.4vw, 2.375rem);
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+      }
+
+      .suite-heading p {
+        margin: 0.375rem 0 0;
+        color: var(--wasdcraft-muted);
+        font-size: 0.9375rem;
+      }
+
+      /* 12-column balanced layout: 3 hero cards (top) + 4 cards (bottom) */
+      .studios-grid {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: clamp(0.875rem, 1.6vw, 1.25rem);
+        perspective: 1200px;
+      }
+
+      .studio-card {
+        --studio-ink: var(--studio-color);
+        --studio-tint: color-mix(in srgb, var(--studio-ink) 13%, var(--wasdcraft-surface));
+        --rx: 0deg;
+        --ry: 0deg;
+        --gx: 50%;
+        --gy: 35%;
+        position: relative;
+        grid-column: span 3;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        border: 1px solid color-mix(in srgb, var(--wasdcraft-line) 85%, transparent);
+        border-radius: 1rem;
+        background: var(--wasdcraft-surface);
+        color: var(--wasdcraft-ink);
+        text-decoration: none;
+        box-shadow: var(--card-shadow);
+        transform: rotateX(var(--rx)) rotateY(var(--ry)) translateZ(0);
+        transform-style: preserve-3d;
+        transition:
+          transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+          box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+          border-color 200ms ease;
+        will-change: transform;
+      }
+
+      .studio-card:nth-child(-n + 3) {
+        grid-column: span 4;
+      }
+
+      :root.dark .studio-card {
+        --studio-ink: var(--studio-dark-color);
+      }
+
+      .studio-card:hover {
+        border-color: color-mix(in srgb, var(--studio-ink) 55%, var(--wasdcraft-line));
+        box-shadow:
+          0 2px 4px rgb(15 23 42 / 8%),
+          0 22px 42px -16px color-mix(in srgb, var(--studio-ink) 38%, rgb(15 23 42 / 22%));
+      }
+
+      .studio-card.is-tilting {
+        transition:
+          box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+          border-color 200ms ease;
+      }
+
+      .studio-card:focus-visible {
+        outline: 2.5px solid var(--studio-ink);
+        outline-offset: 3px;
+        border-color: var(--studio-ink);
+      }
+
+      /* 3D preview viewport frame */
+      .card-stage {
+        position: relative;
+        aspect-ratio: 16 / 10;
+        overflow: hidden;
+        background: color-mix(in srgb, var(--studio-ink) 8%, var(--wasdcraft-panel));
+        border-block-end: 1px solid var(--wasdcraft-line);
+      }
+
+      .card-stage img {
+        display: block;
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: cover;
+        transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), filter 200ms ease;
+      }
+
+      :root.dark .studio-card:not([data-studio="retro"]) .card-stage img {
+        filter: brightness(0.92) contrast(1.03);
+      }
+
+      .studio-card:hover .card-stage img {
+        transform: scale(1.06);
+      }
+
+      /* Subtle specular glare following pointer + bottom color sheen */
+      .card-stage::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(circle at var(--gx) var(--gy), rgb(255 255 255 / 26%), transparent 52%),
+          linear-gradient(to top, color-mix(in srgb, var(--studio-ink) 10%, transparent), transparent 36%);
+        opacity: 0;
+        transition: opacity 220ms ease;
+      }
+
+      .studio-card:hover .card-stage::after,
+      .studio-card:focus-visible .card-stage::after {
+        opacity: 1;
+      }
+
+      /* Clean minimal footer bar inside each card */
+      .card-meta {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.875rem 1rem;
+      }
+
+      .studio-mark {
+        display: grid;
+        place-items: center;
+        flex: none;
+        inline-size: 2.25rem;
+        block-size: 2.25rem;
+        border-radius: 0.625rem;
+        background: var(--studio-tint);
+        color: var(--studio-ink);
+        transition: background-color 180ms ease, color 180ms ease;
+      }
+
+      .studio-card:hover .studio-mark {
+        background: var(--studio-color);
+        color: #ffffff;
+      }
+
+      :root.dark .studio-card:hover .studio-mark {
+        background: var(--studio-dark-color);
+        color: #0f172a;
+      }
+
+      .studio-mark svg {
+        inline-size: 1.1875rem;
+        block-size: 1.1875rem;
+      }
+
+      .card-text {
+        min-inline-size: 0;
+        flex: 1;
+      }
+
+      .studio-card h2 {
+        margin: 0;
+        color: var(--wasdcraft-ink);
+        font-size: 1rem;
+        font-weight: 700;
+        line-height: 1.2;
+        letter-spacing: -0.015em;
+      }
+
+      .studio-card p {
+        margin: 0.125rem 0 0;
+        color: var(--wasdcraft-muted);
+        font-size: 0.78125rem;
+        line-height: 1.3;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .card-arrow {
+        display: grid;
+        place-items: center;
+        flex: none;
+        inline-size: 1.75rem;
+        block-size: 1.75rem;
+        border-radius: 999px;
+        color: var(--wasdcraft-muted);
+        transition: transform 200ms ease, color 180ms ease, background-color 180ms ease;
+      }
+
+      .studio-card:hover .card-arrow,
+      .studio-card:focus-visible .card-arrow {
+        color: var(--studio-ink);
+        background: var(--studio-tint);
+        transform: translateX(2px);
+      }
+
+      .card-arrow svg {
+        inline-size: 0.9375rem;
+        block-size: 0.9375rem;
+      }
+
+      /* Quiet footer */
+      .suite-footer {
+        inline-size: min(100%, var(--suite-max));
+        margin-inline: auto;
+        padding: 0.875rem clamp(1rem, 3vw, 1.75rem) 1.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        color: var(--wasdcraft-muted);
+        font-size: 0.75rem;
+      }
+
+      .mode-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        padding: 0.1875rem 0.5625rem;
+        border: 1px solid var(--wasdcraft-line);
+        border-radius: 999px;
+        background: var(--wasdcraft-surface);
+        color: var(--wasdcraft-ink);
+        font: 500 0.6875rem/1.2 var(--suite-mono);
+      }
+
+      .mode-dot {
+        inline-size: 6px;
+        block-size: 6px;
+        border-radius: 50%;
+        background: var(--wasdcraft-accent);
+      }
+
+      /* Responsive */
+      @media (max-width: 1024px) {
+        .studios-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .studio-card,
+        .studio-card:nth-child(-n + 3) {
+          grid-column: span 1;
+        }
+
+        .studio-card:first-child {
+          grid-column: span 2;
+        }
+
+        .studio-card:first-child .card-stage {
+          aspect-ratio: 16 / 9;
+        }
+
+        .studio-card:first-child .card-stage img {
+          object-position: center 62%;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .studios-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .studio-card:first-child {
+          grid-column: span 1;
+        }
+
+        .studio-card:first-child .card-stage {
+          aspect-ratio: 16 / 10;
+        }
+
+        .suite-heading {
+          text-align: start;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+
+        .studio-card {
+          transform: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="wasdcraft-bar suite-bar">
+      <a class="suite-brand" href="#top" id="top">
+        <span class="wasdcraft-brand-mark suite-brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="4" width="6.5" height="6.5" rx="1.25" />
+            <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.25" />
+            <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.25" />
+            <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.25" />
+          </svg>
+        </span>
+        <span>WASDcraft</span>
+      </a>
+
+      <div class="suite-bar-actions" id="suite-bar-actions">
+        <button
+          type="button"
+          class="theme-btn js-theme-toggle"
+          title="Ativar tema escuro"
+          aria-label="Ativar tema escuro"
+        >
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="suite-main">
+      <div class="suite-heading">
+        <h1>Estúdios 3D</h1>
+        <p>Geração procedural direto no navegador.</p>
+      </div>
+
+      <section class="studios-grid" aria-label="Estúdios WASDcraft">
+        <a
+          class="studio-card"
+          href="https://raillen.github.io/polycraft/"
+          data-studio="buildings"
+          style="--studio-color: #a44821; --studio-dark-color: #f6a477"
+        >
+          <div class="card-stage">
+            <img src="./previews/buildings.webp" alt="Casa moderna gerada no WASDcraft Buildings" width="720" height="450" />
+          </div>
+          <div class="card-meta">
+            <span class="studio-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 20V10l8-6 8 6v10H4Zm5 0v-6h6v6M8 10h8" />
+              </svg>
+            </span>
+            <div class="card-text">
+              <h2>Buildings</h2>
+              <p>Casas e edifícios</p>
+            </div>
+            <span class="card-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+            </span>
+          </div>
+        </a>
+
+        <a
+          class="studio-card"
+          href="https://raillen.github.io/charcraft-human/"
+          data-studio="characters"
+          style="--studio-color: #963969; --studio-dark-color: #f2a0cc"
+        >
+          <div class="card-stage">
+            <img src="./previews/characters.webp" alt="Personagem 3D gerado no WASDcraft Characters" width="720" height="450" />
+          </div>
+          <div class="card-meta">
+            <span class="studio-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm-7 9v-2a7 4 0 0 1 14 0v2H5Z" />
+              </svg>
+            </span>
+            <div class="card-text">
+              <h2>Characters</h2>
+              <p>Personagens com rig</p>
+            </div>
+            <span class="card-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+            </span>
+          </div>
+        </a>
+
+        <a
+          class="studio-card"
+          href="https://raillen.github.io/flora-gen/"
+          data-studio="flora"
+          style="--studio-color: #2b682f; --studio-dark-color: #a7d977"
+        >
+          <div class="card-stage">
+            <img src="./previews/flora.webp" alt="Árvore procedural gerada no WASDcraft Flora" width="720" height="450" />
+          </div>
+          <div class="card-meta">
+            <span class="studio-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 21V11m0 5C5 16 4 12 4 8c5 0 8 3 8 8Zm0-3c0-6 3-9 8-9 0 5-3 9-8 9Z" />
+              </svg>
+            </span>
+            <div class="card-text">
+              <h2>Flora</h2>
+              <p>Árvores e vegetação</p>
+            </div>
+            <span class="card-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+            </span>
+          </div>
+        </a>
+
+        <a
+          class="studio-card"
+          href="https://raillen.github.io/propcraft/"
+          data-studio="props"
+          style="--studio-color: #855a14; --studio-dark-color: #f0c371"
+        >
+          <div class="card-stage">
+            <img src="./previews/props.webp" alt="Sofá modular gerado no WASDcraft Props" width="720" height="450" />
+          </div>
+          <div class="card-meta">
+            <span class="studio-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m12 4 8 4v8l-8 4-8-4V8l8-4Zm-8 4 8 4 8-4m-8 4v8m-4-14 8 4" />
+              </svg>
+            </span>
+            <div class="card-text">
+              <h2>Props</h2>
+              <p>Objetos e mobiliário</p>
+            </div>
+            <span class="card-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+            </span>
+          </div>
+        </a>
+
+        <a
+          class="studio-card"
+          href="https://raillen.github.io/retrocraft/"
+          data-studio="retro"
+          style="--studio-color: #0f6858; --studio-dark-color: #65e4cd"
+        >
+          <div class="card-stage">
+            <img src="./previews/retro.webp" alt="Minotauro low-poly e wireframe gerado no WASDcraft Retro" width="720" height="450" />
+          </div>
+          <div class="card-meta">
+            <span class="studio-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 6h14v10H5V6Zm4 14h6m-3-4v4M8 9h3v4H8m6-4h2m-2 4h2" />
+              </svg>
+            </span>
+            <div class="card-text">
+              <h2>Retro</h2>
+              <p>Estética PS1</p>
+            </div>
+            <span class="card-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+            </span>
+          </div>
+        </a>
+
+        <a
+          class="studio-card"
+          href="https://raillen.github.io/mega-robotz/"
+          data-studio="robots"
+          style="--studio-color: #6945a1; --studio-dark-color: #c7acff"
+        >
+          <div class="card-stage">
+            <img src="./previews/robots.webp" alt="Robôs modulares gerados no WASDcraft Robots" width="720" height="450" />
+          </div>
+          <div class="card-meta">
+            <span class="studio-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 4v3m-7 5H3m18 0h-2M5 7h14v12H5V7Zm4 5h.01m6 0h.01m-5 4h4" />
+              </svg>
+            </span>
+            <div class="card-text">
+              <h2>Robots</h2>
+              <p>Robôs modulares</p>
+            </div>
+            <span class="card-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+            </span>
+          </div>
+        </a>
+
+        <a
+          class="studio-card"
+          href="https://raillen.github.io/vehiclecraft/"
+          data-studio="vehicles"
+          style="--studio-color: #235b95; --studio-dark-color: #87baff"
+        >
+          <div class="card-stage">
+            <img src="./previews/vehicles.webp" alt="Sedã esportivo gerado no WASDcraft Vehicles" width="720" height="450" />
+          </div>
+          <div class="card-meta">
+            <span class="studio-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m4 13 3-5h9l3 5 2 2v4h-3m-12 0H3v-4l1-2Zm0 0h15M9 19h6m-6 0a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Zm9 0a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z" />
+              </svg>
+            </span>
+            <div class="card-text">
+              <h2>Vehicles</h2>
+              <p>Carros dirigíveis</p>
+            </div>
+            <span class="card-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+            </span>
+          </div>
+        </a>
+      </section>
+    </main>
+
+    <footer class="suite-footer">
+      <span>WASDcraft · v0.1.10-beta</span>
+      <span class="mode-badge">
+        <span class="mode-dot" aria-hidden="true"></span>
+        <span id="link-mode-label">GitHub Pages</span>
+      </span>
+    </footer>
+
+    <script src="./poppy-support.js"></script>
+    <script src="./home.js"></script>
+  </body>
+</html>

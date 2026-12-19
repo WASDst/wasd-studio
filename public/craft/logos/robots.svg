@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img">
+  <title>WASDcraft Robots</title>
+  <rect width="32" height="32" rx="7" fill="#6945a1"/>
+  <path d="M12 4v3m-7 5H3m18 0h-2M5 7h14v12H5V7Zm4 5h.01m6 0h.01m-5 4h4" transform="translate(4 4)" fill="none" stroke="white" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

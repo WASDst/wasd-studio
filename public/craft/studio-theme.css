@@ -1,0 +1,53 @@
+/* Retro is the visual reference. Change the palette here for all studios. */
+:root {
+  color-scheme: light;
+  --wasdcraft-workspace: #edf1f5;
+  --wasdcraft-surface: #ffffff;
+  --wasdcraft-panel: #f6f8fb;
+  --wasdcraft-field: #f8fafc;
+  --wasdcraft-hover: #edf2f7;
+  --wasdcraft-line: #dce4ec;
+  --wasdcraft-ink: #17212b;
+  --wasdcraft-muted: #53667a;
+  --wasdcraft-accent: #0f6858;
+  --wasdcraft-accent-ink: #0f6858;
+  --wasdcraft-accent-fill: #0f6858;
+  --wasdcraft-accent-hover: #0b5245;
+  --wasdcraft-on-accent: #ffffff;
+  --wasdcraft-selected: #e8f5f1;
+  --wasdcraft-primary: #0f172a;
+  --wasdcraft-primary-hover: #1e293b;
+  --wasdcraft-on-primary: #ffffff;
+  --wasdcraft-danger: #a3293b;
+  --wasdcraft-backdrop: rgb(15 23 42 / 55%);
+  --wasdcraft-control: 2rem;
+  --wasdcraft-bar-height: 3rem;
+  --wasdcraft-inspector-width: 24.5rem;
+  --wasdcraft-radius: 0.5rem;
+  --wasdcraft-panel-radius: 0.75rem;
+  --wasdcraft-gap: 0.5rem;
+  --wasdcraft-gutter: 0.75rem;
+  --wasdcraft-font: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+:root:is(.dark, [data-theme="dark"], [data-theme="escuro"]) {
+  color-scheme: dark;
+  --wasdcraft-workspace: #11161f;
+  --wasdcraft-surface: #151b26;
+  --wasdcraft-panel: #10151f;
+  --wasdcraft-field: #1a2230;
+  --wasdcraft-hover: #232c3b;
+  --wasdcraft-line: #2a3548;
+  --wasdcraft-ink: #e6edf5;
+  --wasdcraft-muted: #a2afc2;
+  --wasdcraft-accent: #2dd4bf;
+  --wasdcraft-accent-ink: #5eead4;
+  --wasdcraft-accent-fill: #117465;
+  --wasdcraft-accent-hover: #0f675a;
+  --wasdcraft-selected: #133734;
+  --wasdcraft-primary: #2dd4bf;
+  --wasdcraft-primary-hover: #5eead4;
+  --wasdcraft-on-primary: #0b2524;
+  --wasdcraft-danger: #fda4af;
+  --wasdcraft-backdrop: rgb(5 9 15 / 70%);
+}
