@@ -17,6 +17,7 @@ const PIX_KEY = '11373454628';
 const BUY_ME_A_COFFEE_URL = 'https://buymeacoffee.com/raillen';
 const STORAGE_HIDE = 'wasdcraft-poppy-hide';
 const STORAGE_LANG = 'wasdcraft-poppy-lang';
+const AUTO_OPEN_DELAY_MS = 4000;
 
 function seenStorageKey()         {
   const normalizedPath = window.location.pathname.replace(/\/index\.html$/i, '/').replace(/\/+$/, '') || '/';
@@ -225,13 +226,31 @@ const DIALOG_STYLES = `
     box-shadow: 0 24px 64px -20px rgb(15 23 42 / 42%);
     font: 400 13px/1.5 var(--poppy-font);
   }
+  @keyframes poppy-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes poppy-enter {
+    from { opacity: 0; transform: translateY(14px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
   dialog[open] {
     display: flex;
     flex-direction: column;
+    animation: poppy-enter 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
   dialog::backdrop {
     background: var(--wasdcraft-backdrop, rgb(15 23 42 / 58%));
     backdrop-filter: blur(3px);
+  }
+  dialog[open]::backdrop {
+    animation: poppy-fade-in 240ms ease-out both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    dialog[open],
+    dialog[open]::backdrop {
+      animation: none;
+    }
   }
   .top {
     display: flex;
@@ -834,7 +853,7 @@ function ensurePoppyDialog()                  {
       if (!dialog.open && document.querySelector('dialog[open]') === null) {
         controller.open();
       }
-    }, 650);
+    }, AUTO_OPEN_DELAY_MS);
   }
 
   return controller;
