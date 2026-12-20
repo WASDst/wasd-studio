@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, stat } from 'node:fs/promises';
 import { gzipSync } from 'node:zlib';
-import { projects, locales } from '../src/projects.ts';
+import { projects, listedProjects, locales } from '../src/projects.ts';
 import { spawnSync } from 'node:child_process';
 
 assert.equal(spawnSync(process.execPath, ['scripts/build.mjs'], { encoding: 'utf8' }).status, 0);
@@ -44,16 +44,39 @@ test('The site root forwards to the English home', async () => {
     assert.ok(html.includes('http-equiv="refresh" content="0; url=/en/"'));
     assert.ok(html.includes('href="/en/"'));
 });
-test('Home follows the content-first layout: featured project, filters and all cards', async () => {
-    const html = await readFile('dist/en/index.html', 'utf8');
-    assert.ok(html.includes('class="featured-card"'));
-    assert.ok(html.includes('Featured project'));
-    assert.ok(html.includes('data-filter="all"'));
-    for (const project of projects) {
-        assert.ok(html.includes(`data-category="${project.category}"`));
-        assert.ok(html.includes(`href="/en/projects/${project.slug}/"`));
+test('Both home pages feature WASDcraft first and keep the other project links', async () => {
+    const studios = JSON.parse(await readFile('public/craft/studios.json', 'utf8'));
+    for (const locale of locales) {
+        const html = await readFile(`dist/${locale}/index.html`, 'utf8');
+        assert.match(html, /<h1 id="craft-title">WASDcraft<\/h1>/);
+        assert.ok(html.includes(locale === 'pt-BR'
+            ? 'Gere e personalize assets 3D procedurais.'
+            : 'Generate and customize procedural 3D assets.'));
+        assert.ok(html.includes('href="/wasdcraft/"'));
+        assert.ok(html.includes('<script src="/wasdcraft/poppy-support.js" defer></script>'));
+        assert.equal((html.match(/data-poppy-trigger/g) || []).length, 1);
+        assert.ok(html.indexOf('id="craft-title"') < html.indexOf('id="work"'));
+        assert.equal((html.match(/data-craft-panel>/g) || []).length, 1);
+        assert.equal((html.match(/fetchpriority="high"/g) || []).length, 1);
+        assert.equal((html.match(/class="craft-preview-stage"/g) || []).length, Object.keys(studios).length);
+        assert.ok(!html.includes('data-preview-state'), 'Static previews must be visible without the motion script');
+        for (const [id, studio] of Object.entries(studios)) {
+            assert.ok(html.includes(`href="/wasdcraft/${id}/" data-craft-choice="craft-panel-${id}"`));
+            assert.ok(html.includes(`id="craft-panel-${id}" data-craft-panel`));
+            const fallback = await readFile(`dist/wasdcraft/${id}/index.html`, 'utf8');
+            assert.ok(fallback.includes(studio.url));
+        }
+        assert.match(html, /<nav class="nav"[^>]*>.*href="#projects"/);
+        assert.match(html, /<section class="craft-hero" id="projects"/);
+        for (const project of listedProjects) assert.ok(html.includes(`href="/${locale}/projects/${project.slug}/"`));
+        const catalog = await readFile(`dist/${locale}/projects/index.html`, 'utf8');
+        assert.ok(catalog.includes('href="/wasdcraft/"'));
+        for (const identifier of Object.keys(studios)) assert.ok(catalog.includes(`href="/wasdcraft/${identifier}/"`));
+        for (const project of projects.filter(item => item.listed === false)) {
+            assert.ok(!html.includes(project.name));
+            assert.ok(!catalog.includes(project.name));
+        }
     }
-    assert.ok(html.includes('02') && html.includes('Projects &amp; software'));
 });
 
 test('Budgets: initial JS under 20KB, CSS under 20KB and home HTML under 30KB gzip', async () => {

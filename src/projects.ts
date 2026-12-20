@@ -16,6 +16,7 @@ export interface Project {
         experience: 'shape-to-asset' | 'photo-viewer' | 'media-suite' | 'showcase';
         download: boolean;
     };
+    listed?: boolean;
     pageStyle?: 'editorial' | 'cinematic';
     links: {
         source: string;
@@ -58,7 +59,7 @@ export const projects: Project[] = [
         evidence: [{ path: 'PROJECT_STATE.md', reviewed: '2026-10-01' }, { path: 'docs/architecture/adr/007-workspaces-draw-poly-e-gramatica-unica.md', reviewed: '2026-10-01' }, { path: 'docs/bible/foundations/36-ui-baseline-temas-plugin-panels.md', reviewed: '2026-10-01' }]
     },
     {
-        id: 'hummsuite', slug: 'hummsuite', name: 'HummSuite', category: 'media', accent: '#86c8bb',
+        id: 'hummsuite', slug: 'hummsuite', name: 'HummSuite', category: 'media', accent: '#86c8bb', listed: false,
         stage: l('Foundation · 0.1.0', 'Fundação · 0.1.0'),
         tagline: l('Media, on your terms.', 'Mídia, nos seus termos.'),
         description: l('A desktop media workspace: HummTube, HummIPTV and HummMusic. Independent applications that share libraries, with separate storage and application boundaries.', 'Um ecossistema de mídia desktop: HummTube, HummIPTV e HummMusic. Aplicativos independentes que compartilham bibliotecas, com armazenamento e fronteiras separados.'),
@@ -73,6 +74,7 @@ export const projects: Project[] = [
         ], evidence: [{ path: 'README.md', reviewed: '2026-10-01' }, { path: 'PROJECT_STATE.md', reviewed: '2026-10-01' }]
     }
 ];
+export const listedProjects = projects.filter(project => project.listed !== false);
 export const locales: Locale[] = ['en', 'pt-BR'];
 export const projectBySlug = (slug: string) => projects.find(project => project.slug === slug);
 export const projectPath = (locale: Locale, slug: string) => `/${locale}/projects/${slug}/`;

@@ -1,35 +1,31 @@
 // Gerado por wasdcraft-ui/sync.mjs. Edite studio-support.ts.template.
 (() => {
+if (window.WASDcraftPoppy) return;
+const photoBase = document.currentScript?.src || document.baseURI;
 // Shared Poppy fundraising campaign modal (PT-BR for Brazil, EN for the rest of the world).
-                                        
 
-                      
-                                                                     
-                       
-                         
-                         
-                           
-                           
-                               
- 
 
-const PIX_KEY = '11373454628';
+
+
+
+
+
+
+
+
+
+
 const BUY_ME_A_COFFEE_URL = 'https://buymeacoffee.com/raillen';
 const STORAGE_HIDE = 'wasdcraft-poppy-hide';
 const STORAGE_LANG = 'wasdcraft-poppy-lang';
-const AUTO_OPEN_DELAY_MS = 4000;
-
-function seenStorageKey()         {
-  const normalizedPath = window.location.pathname.replace(/\/index\.html$/i, '/').replace(/\/+$/, '') || '/';
-  return `wasdcraft-poppy-seen:${normalizedPath}`;
-}
+const AUTO_OPEN_DELAY_MS = 250;
 
 const PIX_PAYLOAD = "00020126330014br.gov.bcb.pix0111113734546285204000053039865802BR5914RAILLEN SANTOS6006BRASIL62090505POPPY6304B2F4";
 const PIX_QR_SVG = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 45 45\" shape-rendering=\"crispEdges\"><path fill=\"#ffffff\" d=\"M0 0h45v45H0z\"/><path stroke=\"#000000\" d=\"M4 4.5h7m1 0h5m1 0h5m1 0h1m1 0h3m3 0h1m1 0h7M4 5.5h1m5 0h1m1 0h1m1 0h1m1 0h2m1 0h3m1 0h2m2 0h1m1 0h4m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m2 0h4m1 0h2m2 0h1m1 0h7m3 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h1m3 0h1m2 0h3m1 0h1m1 0h2m5 0h1m1 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h2m1 0h8m5 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m2 0h1m1 0h1m3 0h1m5 0h1m4 0h1m3 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h2m4 0h5m1 0h1m1 0h2m2 0h2M4 12.5h1m1 0h2m1 0h3m1 0h1m1 0h1m3 0h2m2 0h1m1 0h1m2 0h1m1 0h1m3 0h1m2 0h1m1 0h2M4 13.5h1m4 0h1m1 0h4m2 0h5m5 0h1m1 0h3m2 0h2M4 14.5h5m1 0h1m4 0h1m1 0h3m2 0h1m1 0h3m1 0h3m1 0h2m1 0h3m1 0h1M6 15.5h1m2 0h1m1 0h3m2 0h1m2 0h1m1 0h3m1 0h2m2 0h2m2 0h3m3 0h2M6 16.5h1m1 0h1m1 0h5m6 0h2m5 0h1m2 0h2m2 0h1m4 0h1M5 17.5h1m1 0h1m4 0h1m6 0h2m1 0h1m1 0h1m1 0h4m1 0h2m3 0h2m1 0h2M5 18.5h1m3 0h2m8 0h5m2 0h1m3 0h1m2 0h1m2 0h3M5 19.5h2m1 0h1m4 0h1m1 0h2m2 0h1m1 0h2m2 0h1m5 0h1m2 0h1m2 0h1m1 0h1M4 20.5h1m3 0h4m2 0h1m1 0h2m2 0h5m2 0h2m10 0h1M4 21.5h1m2 0h1m1 0h1m1 0h1m2 0h3m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m2 0h2m1 0h3M4 22.5h4m1 0h2m3 0h1m3 0h3m2 0h1m3 0h2m2 0h2m1 0h2m2 0h1m1 0h1M5 23.5h2m1 0h2m3 0h2m2 0h2m2 0h2m1 0h2m1 0h1m7 0h1m2 0h2M5 24.5h3m2 0h1m2 0h2m1 0h1m1 0h1m2 0h1m3 0h2m3 0h2m1 0h1m2 0h2M4 25.5h1m1 0h1m1 0h2m2 0h1m3 0h5m1 0h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m3 0h1M7 26.5h1m2 0h1m1 0h2m2 0h1m1 0h1m2 0h1m1 0h2m6 0h2m3 0h4M4 27.5h2m2 0h1m2 0h1m1 0h3m4 0h1m1 0h2m5 0h1m1 0h2m2 0h1m1 0h2m1 0h1M4 28.5h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m2 0h1m2 0h1m2 0h1m3 0h1m1 0h4m1 0h2M5 29.5h1m1 0h3m1 0h1m2 0h4m2 0h3m2 0h1m1 0h1m2 0h1m2 0h2m1 0h1m1 0h2M5 30.5h1m3 0h2m1 0h6m1 0h3m1 0h2m1 0h1m1 0h1m3 0h1m3 0h2m2 0h1M4 31.5h1m1 0h4m1 0h1m3 0h4m1 0h1m1 0h2m5 0h3m1 0h1m1 0h2m1 0h2M6 32.5h3m1 0h3m1 0h1m3 0h4m4 0h2m2 0h1m1 0h8M12 33.5h1m1 0h4m3 0h3m1 0h1m2 0h2m1 0h2m3 0h1M4 34.5h7m1 0h2m3 0h1m3 0h1m4 0h2m4 0h1m1 0h1m1 0h1m1 0h1m1 0h1M4 35.5h1m5 0h1m1 0h1m3 0h2m2 0h1m9 0h3m3 0h1m2 0h2M4 36.5h1m1 0h3m1 0h1m2 0h1m1 0h2m2 0h1m2 0h2m1 0h3m1 0h2m1 0h5m1 0h1m1 0h1M4 37.5h1m1 0h3m1 0h1m1 0h1m1 0h3m2 0h1m2 0h1m1 0h2m2 0h1m3 0h1m1 0h1m1 0h3m1 0h1M4 38.5h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m2 0h1M4 39.5h1m5 0h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m3 0h2m1 0h1m3 0h4M4 40.5h7m1 0h2m2 0h1m2 0h1m2 0h2m3 0h2m1 0h1m1 0h4m4 0h1\"/></svg>";
 const POPPY_PHOTOS                        = [
   {
     id: 'portrait',
-    src: "./poppy/poppy-portrait.webp",
+    src: new URL("./poppy/poppy-portrait.webp", photoBase).href,
     altPt: 'Poppy olhando para a câmera',
     altEn: 'Poppy looking at the camera',
     labelPt: 'Poppy',
@@ -37,7 +33,7 @@ const POPPY_PHOTOS                        = [
   },
   {
     id: 'cone',
-    src: "./poppy/poppy-cone.webp",
+    src: new URL("./poppy/poppy-cone.webp", photoBase).href,
     altPt: 'Poppy usando cone de recuperação',
     altEn: 'Poppy wearing a recovery cone',
     labelPt: 'Recuperação',
@@ -45,7 +41,7 @@ const POPPY_PHOTOS                        = [
   },
   {
     id: 'sisters',
-    src: "./poppy/poppy-sisters.webp",
+    src: new URL("./poppy/poppy-sisters.webp", photoBase).href,
     altPt: 'Poppy com suas irmãzinhas resgatadas',
     altEn: 'Poppy with her rescued little sisters',
     labelPt: 'Irmãs',
@@ -53,7 +49,7 @@ const POPPY_PHOTOS                        = [
   },
   {
     id: 'cat',
-    src: "./poppy/poppy-cat.webp",
+    src: new URL("./poppy/poppy-cat.webp", photoBase).href,
     altPt: 'Poppy descansando perto do gatinho resgatado',
     altEn: 'Poppy resting next to a rescued ginger cat',
     labelPt: 'Com gatinho',
@@ -61,7 +57,7 @@ const POPPY_PHOTOS                        = [
   },
   {
     id: 'sensitive',
-    src: "./poppy/poppy-sensitive.webp",
+    src: new URL("./poppy/poppy-sensitive.webp", photoBase).href,
     altPt: 'Marcas de sangue no chão causadas pelo sangramento da Poppy',
     altEn: "Blood spots on the floor from Poppy's bleeding",
     labelPt: 'Sangramento (imagem forte)',
@@ -72,60 +68,66 @@ const POPPY_PHOTOS                        = [
 
 const COPY = {
   pt: {
-    trigger: 'Ajude a Poppy',
+    trigger: 'Contribua com a Poppy',
     triggerAria: 'Abrir campanha de arrecadação para o tratamento da Poppy',
     eyebrow: 'Campanha solidária · Leishmaniose',
-    title: 'AJUDE-ME A CUSTEAR O TRATAMENTO DE LEISHMANIOSE DA POPPY!',
-    paragraphs: [
-      'Oi, pessoal. Tudo bem? Meu nome é Raillen Santos. Costumava trabalhar com design, marketing e suporte de TI. Estou desempregado há mais de 4 meses; durante esse período, minha depressão voltou devido a não manter o tratamento e o TDAH está me matando! Estou procurando serviço, mas não consegui nada ainda (pego freelancer para fazer). Diante dessa piora, o médico me recomendou me afastar por dois meses também.',
-      'Infelizmente, o mercado de design não anda muito bem por aqui e eu não estou tendo muitos serviços para fazer, nem pagar o aluguel do mês eu consegui ainda.',
-      'Mas, enfim... não se trata de mim hoje; acima de tudo, o que eu quero pedir a vocês é que, se alguma dessas minhas ferramentas te ajudar e você quiser e puder doar, eu ficaria muito grato. A Poppy, junto com as irmanzinhas dela e meus gatinhos, são tudo para mim! Todos foram resgatados e tento fazer de tudo para poder ser um bom tutor, assim como tento no restante da minha vida.',
-      'A Poppy, acima de tudo, é uma gigante guerreirinha; desde criancinha, sofreu muito na vida, quase morreu! Teve diversas complicações, ficou internada diversas vezes, mas Deus sempre deu uma força além do comum para ela! Ela e as irmãs dela são um dos motivos de eu ainda me manter firme; estiveram comigo em momentos em que, se eu estivesse sozinho, já teria desistido de tudo, inclusive da vida! E eu daria minha vida por elas!',
-      'Infelizmente, como falei acima, as coisas não andam bem, o dinheiro sumiu, mas tenho fé que uma hora vai melhorar!',
-      'Todas as ferramentas que eu crio são gratuitas... essa sempre foi minha filosofia de vida; não gosto de cobrar pelas coisas e tudo pelo que eu sempre luto é para ter o suficiente para viver, nada mais que isso! Espero que elas sejam, de alguma forma, úteis para vocês!',
-      'A maior parte delas foi feita com IA/LLMs gratuitas e/ou baratas e algumas poucas partes quando eu consegui meses grátis na OpenAI e assinei 1 mês de Claude. Eu sei que por aí deve haver ferramentas muito melhores e mais avançadas, mas fico feliz em conquistar essa qualidade com poucos recursos. rs',
-      'Agradeço de coração a quem puder ajudar e que Deus abençoe todo mundo!',
+    title: 'Contribua para a continuidade do tratamento da Poppy',
+    story: [
+      'A Poppy foi resgatada ainda filhote. Desde pequena, ela passou por complicações graves, chegou perto de morrer e precisou ser internada várias vezes. Ela sempre lutou muito para se recuperar. Hoje está em tratamento contra a leishmaniose, vem sofrendo com sangramentos e precisa de uma transfusão. Conseguir a bolsa de sangue é a prioridade agora.',
+      'Sou o Raillen, tutor da Poppy. Estou desempregado há alguns meses e, desde que fiquei sem renda fixa, tive dificuldade para manter meu tratamento contra depressão e TDAH e o dela contra leishmaniose também. Por enquanto estou em apenas pequenos freelances.',
+      'A Poppy, as irmãs dela e meus gatos são minha família. Eles estiveram comigo nos momentos mais difíceis, e agora quero garantir que ela continue recebendo o cuidado de que precisa. Cada contribuição aproxima a Poppy da transfusão e permite dar continuidade aos cuidados. Obrigado de coração a quem puder contribuir ou compartilhar a campanha.',
     ],
-    pixHeading: 'Doar via PIX (Brasil)',
-    pixQrAlt: 'QR Code PIX para doação para o tratamento da Poppy (chave CPF 11373454628)',
-    pixKeyLabel: 'Chave PIX (CPF)',
-    copyKey: 'Copiar chave',
+    costsHeading: 'Custos do tratamento',
+    costs: [
+      'Bolsa de sangue — cerca de R$ 900',
+      'Consultas e exames de rotina — cerca de R$ 700',
+      'Alopurinol 300 mg — cerca de R$ 28 por caixa com 30 comprimidos (preço de referência)',
+      'Ácido tranexâmico 300 mg — cerca de R$ 50',
+    ],
+    hire: 'Se você quiser me contratar, faço trabalhos de design, marketing e suporte de TI.',
+    pixHeading: 'Contribuir via PIX (Brasil)',
+    pixQrAlt: 'QR Code PIX para contribuir com o tratamento da Poppy',
     copyCode: 'Copiar PIX Copia e Cola',
     copied: 'Copiado!',
-    coffeeCta: 'Apoiar no Buy Me a Coffee',
+    coffeeCta: 'Contribuir no Buy Me a Coffee',
     intlNote: 'Fora do Brasil ou prefere cartão?',
     hideLabel: 'Não mostrar automaticamente',
     sensitiveWarn: 'Imagem forte (sangue)',
     sensitiveShow: 'Mostrar imagem',
+    enlargePhoto: 'Ampliar foto',
+    closePhoto: 'Fechar foto ampliada',
     close: 'Fechar',
     closeAria: 'Fechar campanha da Poppy',
   },
   en: {
-    trigger: 'Help Poppy',
+    trigger: 'Support Poppy',
     triggerAria: "Open fundraising campaign for Poppy's treatment",
     eyebrow: 'Fundraiser · Leishmaniasis',
-    title: "HELP ME PAY FOR POPPY'S LEISHMANIASIS TREATMENT!",
-    paragraphs: [
-      "Hi, everyone. How are you? My name is Raillen Santos. I used to work with design, marketing and IT support. I've been unemployed for over 4 months; during this period, my depression came back because I didn't keep up with the treatment and ADHD is killing me! I'm looking for work, but I haven't gotten anything yet (I take on freelance jobs). With things getting worse, my doctor also recommended that I take two months off.",
-      "Unfortunately, the design market isn't doing very well around here and I'm not getting many jobs to do, I haven't even managed to pay this month's rent yet.",
-      "But, anyway... it's not about me today; above all, what I want to ask you is that, if any of these tools of mine help you and you want to and can donate, I would be very grateful. Poppy, together with her little sisters and my kitties, are everything to me! They were all rescued and I try to do everything I can to be a good guardian, just like I try in the rest of my life.",
-      "Poppy, above all, is a giant little warrior; since she was a tiny baby, she has suffered a lot in life, she almost died! She had several complications, was hospitalized several times, but God always gave her a strength beyond the ordinary! She and her sisters are one of the reasons I still stay strong; they were with me in moments when, if I had been alone, I would have already given up on everything, including life! And I would give my life for them!",
-      "Unfortunately, as I said above, things aren't going well, the money is gone, but I have faith that someday it will get better!",
-      "All the tools I create are free... that has always been my philosophy of life; I don't like charging for things and everything I always fight for is to have enough to live, nothing more than that! I hope they are, in some way, useful to you!",
-      "Most of them were made with free and/or cheap AI/LLMs and a few small parts when I got free months on OpenAI and subscribed to Claude for 1 month. I know there must be much better and more advanced tools out there, but I'm happy to achieve this quality with few resources. lol",
-      'I thank from the bottom of my heart anyone who can help and may God bless everyone!',
+    title: 'Support Poppy’s ongoing treatment',
+    story: [
+      'Poppy was rescued as a puppy. She had serious complications from an early age, nearly died, and spent time in the hospital more than once. She has fought hard to recover. She is now being treated for leishmaniasis, has been bleeding, and needs a transfusion. Getting a bag of blood is the immediate priority.',
+      'I’m Raillen, Poppy’s guardian. I’ve been out of work for several months. Without a steady income, I’ve struggled to keep up with my treatment for depression and ADHD and with Poppy’s treatment for leishmaniasis. For now, I’m getting by on small freelance jobs.',
+      'Poppy, her sisters, and my cats are my family. They were there for me through the hardest times, and now I want to make sure she can keep getting the care she needs. Every contribution brings Poppy closer to her transfusion and helps keep her treatment going. Thank you to everyone who can contribute or share the campaign.',
     ],
-    pixHeading: 'In Brazil? Donate via PIX',
-    pixQrAlt: "PIX QR Code to donate to Poppy's treatment (CPF key 11373454628)",
-    pixKeyLabel: 'PIX key (CPF)',
-    copyKey: 'Copy key',
+    costsHeading: 'Treatment costs',
+    costs: [
+      'Bag of blood — around R$ 900',
+      'Routine vet visits and tests — around R$ 700',
+      'Allopurinol 300 mg — around R$ 28 per box of 30 tablets (reference price)',
+      'Tranexamic acid 300 mg — around R$ 50',
+    ],
+    hire: 'If you’d like to hire me, I’m available for design, marketing, and IT support work.',
+    pixHeading: 'In Brazil? Contribute via PIX',
+    pixQrAlt: 'PIX QR code to contribute to Poppy’s treatment',
     copyCode: 'Copy PIX code',
     copied: 'Copied!',
-    coffeeCta: 'Donate on Buy Me a Coffee',
+    coffeeCta: 'Contribute on Buy Me a Coffee',
     intlNote: 'Fastest option worldwide (card / PayPal)',
     hideLabel: "Don't show automatically",
     sensitiveWarn: 'Sensitive image (blood)',
     sensitiveShow: 'Show image',
+    enlargePhoto: 'Enlarge photo',
+    closePhoto: 'Close enlarged photo',
     close: 'Close',
     closeAria: "Close Poppy's campaign",
   },
@@ -338,6 +340,29 @@ const DIALOG_STYLES = `
     background: #0f172a;
     aspect-ratio: 4 / 3;
   }
+  .photo-open {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+  }
+  .photo-open:focus-visible { outline-offset: -4px; }
+  dialog.photo-zoom {
+    inline-size: fit-content;
+    max-inline-size: calc(100vw - 24px);
+    max-block-size: calc(100dvh - 24px);
+    padding: 10px;
+  }
+  dialog.photo-zoom img {
+    display: block;
+    inline-size: min(720px, calc(100vw - 48px));
+    max-block-size: 75dvh;
+    object-fit: contain;
+  }
+  .photo-zoom button { margin-block-end: 8px; }
   .photo-frame img {
     display: block;
     inline-size: 100%;
@@ -426,24 +451,6 @@ const DIALOG_STYLES = `
     inline-size: 128px;
     block-size: 128px;
   }
-  .pix-key {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 5px 8px;
-    border: 1px solid var(--poppy-line);
-    border-radius: 8px;
-    background: var(--poppy-field);
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 12px;
-  }
-  .pix-meta {
-    margin: 0;
-    color: var(--poppy-muted);
-    font-size: 11px;
-    font-weight: 600;
-  }
   .btn {
     display: inline-flex;
     align-items: center;
@@ -481,6 +488,9 @@ const DIALOG_STYLES = `
     padding-block: 4px;
   }
   details.pix-fold[open] summary { margin-block-end: 8px; }
+  .story-col ul { padding-inline-start: 1.25rem; margin-block: 0.375rem 1rem; }
+  .story-col li + li { margin-block-start: 0.375rem; }
+  .story-col a { color: inherit; text-decoration: underline; }
   .story-col {
     padding: 16px 20px;
     overflow: auto;
@@ -546,21 +556,25 @@ const DIALOG_STYLES = `
   }
 `;
 
-                           
-                                                
-                                            
-                                                                        
- 
+
+
+
+
+
+
 
 let singleton                         = null;
-let autoScheduled = false;
 
 function ensurePoppyDialog()                  {
-  if (singleton) return singleton;
+  if (singleton) {
+    singleton.restoreHost();
+    return singleton;
+  }
   let lang                = detectLanguage();
   let photoIndex = 0;
   let sensitiveRevealed = false;
   let lastOpener                     = null;
+  let openedThisPage = false;
   const listeners = new Set                               ();
 
   const host = document.createElement('div');
@@ -604,6 +618,37 @@ function ensurePoppyDialog()                  {
 
   const photoFrame = document.createElement('figure');
   photoFrame.className = 'photo-frame';
+  const photoButton = document.createElement('button');
+  photoButton.type = 'button';
+  photoButton.className = 'photo-open';
+  photoButton.setAttribute('aria-haspopup', 'dialog');
+  const zoomDialog = document.createElement('dialog');
+  zoomDialog.className = 'photo-zoom';
+  const zoomClose = document.createElement('button');
+  zoomClose.type = 'button';
+  const zoomPhoto = document.createElement('img');
+  zoomDialog.append(zoomClose, zoomPhoto);
+  photoButton.addEventListener('click', () => {
+    if (photoButton.disabled || zoomDialog.open) return;
+    zoomPhoto.src = mainPhoto.src;
+    zoomPhoto.alt = mainPhoto.alt;
+    zoomDialog.showModal();
+    zoomClose.focus();
+  });
+  zoomClose.addEventListener('click', () => zoomDialog.close());
+  zoomDialog.addEventListener('click', (event) => {
+    if (event.target === zoomDialog) zoomDialog.close();
+  });
+  zoomDialog.addEventListener('keydown', (event) => {
+    event.stopPropagation();
+    if (event.key !== 'Escape') return;
+    event.preventDefault();
+    zoomDialog.close();
+  });
+  zoomDialog.addEventListener('close', () => {
+    zoomPhoto.removeAttribute('src');
+    if (dialog.open) photoButton.focus({ preventScroll: true });
+  });
   const mainPhoto = document.createElement('img');
   mainPhoto.width = 440;
   mainPhoto.height = 330;
@@ -616,9 +661,11 @@ function ensurePoppyDialog()                  {
   sensitiveBtn.addEventListener('click', () => {
     sensitiveRevealed = true;
     renderPhoto();
+    photoButton.focus();
   });
   sensitiveCover.append(sensitiveLabel, sensitiveBtn);
-  photoFrame.append(mainPhoto, sensitiveCover);
+  photoButton.append(mainPhoto);
+  photoFrame.append(photoButton, sensitiveCover);
 
   const thumbs = document.createElement('div');
   thumbs.className = 'thumbs';
@@ -649,8 +696,24 @@ function ensurePoppyDialog()                  {
   storyCol.className = 'story-col';
   const titleEl = document.createElement('h2');
   titleEl.id = 'poppy-title';
-  const paragraphsEl = document.createElement('div');
-  storyCol.append(titleEl, paragraphsEl);
+  const story = document.createElement('div');
+  const costsHeading = document.createElement('h3');
+  const costs = document.createElement('ul');
+  const hire = document.createElement('p');
+  const contactLinks = document.createElement('p');
+  const profiles = [
+    ['LinkedIn', 'https://www.linkedin.com/in/raillen/'],
+    ['Instagram @raillen.me', 'https://www.instagram.com/raillen.me/'],
+    ['raillen.com', 'https://raillen.com/'],
+  ]         ;
+  for (const [label, url] of profiles) {
+    if (contactLinks.childNodes.length) contactLinks.append(' · ');
+    const link = document.createElement('a');
+    link.href = url;
+    link.textContent = label;
+    contactLinks.append(link);
+  }
+  storyCol.append(titleEl, story, costsHeading, costs, hire, contactLinks);
 
   body.append(mediaCol, storyCol);
 
@@ -670,7 +733,7 @@ function ensurePoppyDialog()                  {
   foot.append(hideLabel, closeBtn);
 
   dialog.append(top, body, foot);
-  shadow.append(style, dialog);
+  shadow.append(style, dialog, zoomDialog);
   document.body.append(host);
 
   function renderPhoto()       {
@@ -680,6 +743,12 @@ function ensurePoppyDialog()                  {
     const shouldBlur = Boolean(active.sensitive) && !sensitiveRevealed;
     mainPhoto.src = active.src;
     mainPhoto.alt = lang === 'pt' ? active.altPt : active.altEn;
+    photoButton.disabled = shouldBlur;
+    photoButton.setAttribute('aria-label', `${copy.enlargePhoto} · ${mainPhoto.alt}`);
+    photoButton.title = copy.enlargePhoto;
+    zoomDialog.setAttribute('aria-label', copy.enlargePhoto);
+    zoomDialog.lang = dialog.lang;
+    zoomClose.textContent = copy.closePhoto;
     photoFrame.classList.toggle('is-blurred', shouldBlur);
     sensitiveCover.hidden = !shouldBlur;
     sensitiveLabel.textContent = copy.sensitiveWarn;
@@ -715,29 +784,13 @@ function ensurePoppyDialog()                  {
     qrWrap.setAttribute('aria-label', copy.pixQrAlt);
     qrWrap.innerHTML = PIX_QR_SVG;
 
-    const keyLabel = document.createElement('p');
-    keyLabel.className = 'pix-meta';
-    keyLabel.textContent = copy.pixKeyLabel;
-
-    const keyRow = document.createElement('div');
-    keyRow.className = 'pix-key';
-    const keyCode = document.createElement('code');
-    keyCode.textContent = PIX_KEY;
-    keyRow.append(keyCode);
-
-    const copyKeyBtn = document.createElement('button');
-    copyKeyBtn.type = 'button';
-    copyKeyBtn.className = 'btn';
-    copyKeyBtn.textContent = copy.copyKey;
-    bindCopy(copyKeyBtn, PIX_KEY, copy.copyKey, copy.copied);
-
     const copyCodeBtn = document.createElement('button');
     copyCodeBtn.type = 'button';
     copyCodeBtn.className = 'btn btn-primary';
     copyCodeBtn.textContent = copy.copyCode;
     bindCopy(copyCodeBtn, PIX_PAYLOAD, copy.copyCode, copy.copied);
 
-    wrap.append(qrWrap, keyLabel, keyRow, copyKeyBtn, copyCodeBtn);
+    wrap.append(qrWrap, copyCodeBtn);
     return wrap;
   }
 
@@ -759,11 +812,18 @@ function ensurePoppyDialog()                  {
     enBtn.setAttribute('aria-pressed', String(lang === 'en'));
     closeIconBtn.setAttribute('aria-label', copy.closeAria);
     titleEl.textContent = copy.title;
-    paragraphsEl.replaceChildren(...copy.paragraphs.map((text) => {
-      const p = document.createElement('p');
-      p.textContent = text;
-      return p;
+    story.replaceChildren(...copy.story.map((text) => {
+      const paragraph = document.createElement('p');
+      paragraph.textContent = text;
+      return paragraph;
     }));
+    costsHeading.textContent = copy.costsHeading;
+    costs.replaceChildren(...copy.costs.map((text) => {
+      const item = document.createElement('li');
+      item.textContent = text;
+      return item;
+    }));
+    hire.textContent = copy.hire;
     hideText.textContent = copy.hideLabel;
     closeBtn.textContent = copy.close;
 
@@ -816,7 +876,6 @@ function ensurePoppyDialog()                  {
     event.stopPropagation();
   });
   dialog.addEventListener('close', () => {
-    writeStorage(window.localStorage, seenStorageKey(), '1');
     lastOpener?.focus();
     lastOpener = null;
   });
@@ -824,9 +883,17 @@ function ensurePoppyDialog()                  {
   render();
 
   const controller                  = {
+    restoreHost: () => {
+      if (host.isConnected) return;
+      const wasOpen = dialog.open;
+      if (wasOpen) dialog.close();
+      document.body.append(host);
+      if (wasOpen) dialog.showModal();
+      else window.setTimeout(openAutomatically, AUTO_OPEN_DELAY_MS);
+    },
     open: (opener              ) => {
       lastOpener = opener ?? null;
-      writeStorage(window.localStorage, seenStorageKey(), '1');
+      openedThisPage = true;
       if (!dialog.open) {
         dialog.showModal();
         closeBtn.focus({ preventScroll: true });
@@ -839,27 +906,28 @@ function ensurePoppyDialog()                  {
   };
   singleton = controller;
 
-  const seenKey = seenStorageKey();
-  if (
-    !autoScheduled
-    && readStorage(window.localStorage, STORAGE_HIDE) !== '1'
-    && readStorage(window.localStorage, seenKey) !== '1'
-  ) {
-    autoScheduled = true;
-    window.setTimeout(() => {
-      if (readStorage(window.localStorage, STORAGE_HIDE) === '1' || readStorage(window.localStorage, seenKey) === '1') {
-        return;
-      }
-      if (!dialog.open && document.querySelector('dialog[open]') === null) {
-        controller.open();
-      }
-    }, AUTO_OPEN_DELAY_MS);
+  function openAutomatically()       {
+    if (!host.isConnected || openedThisPage || readStorage(window.localStorage, STORAGE_HIDE) === '1') return;
+    if (document.querySelector('dialog[open]')) {
+      document.addEventListener('close', openAutomatically, { capture: true, once: true });
+      return;
+    }
+    controller.open();
   }
+
+  window.setTimeout(openAutomatically, AUTO_OPEN_DELAY_MS);
 
   return controller;
 }
 
 function createPoppyTrigger()                    {
+  const shared = 'WASDcraftPoppy' in window ? window.WASDcraftPoppy : null;
+  if (shared && typeof shared === 'object' && 'createPoppyTrigger' in shared
+    && typeof shared.createPoppyTrigger === 'function' && shared.createPoppyTrigger !== createPoppyTrigger) {
+    const trigger          = shared.createPoppyTrigger();
+    if (trigger instanceof HTMLButtonElement) return trigger;
+  }
+  if (!shared) Object.assign(window, { WASDcraftPoppy: { createPoppyTrigger } });
   const controller = ensurePoppyDialog();
   const button = document.createElement('button');
   button.type = 'button';
@@ -877,4 +945,18 @@ function createPoppyTrigger()                    {
 }
 
 window.WASDcraftPoppy = { createPoppyTrigger };
+const initializePoppy = () => {
+  ensurePoppyDialog();
+  document.querySelector("[data-poppy-trigger]")?.append(createPoppyTrigger());
+};
+if (document.body) {
+  initializePoppy();
+} else {
+  const waitForBody = new MutationObserver(() => {
+    if (!document.body) return;
+    waitForBody.disconnect();
+    initializePoppy();
+  });
+  waitForBody.observe(document.documentElement, { childList: true });
+}
 })();

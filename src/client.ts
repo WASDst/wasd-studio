@@ -1,3 +1,4 @@
+import { enableCraftShowcase } from './craft-showcase.ts';
 import { t } from './i18n.ts';
 import type { Locale } from './projects.ts';
 const locale: Locale = document.body.dataset.locale === 'pt-BR' ? 'pt-BR' : 'en';
@@ -88,3 +89,6 @@ $$<HTMLButtonElement>('[data-filter]').forEach(button => button.addEventListener
         empty.hidden = count > 0;
     announce(`${count} ${c.projects}`);
 }));
+const craftChoices = $('[data-craft-choices]');
+if (craftChoices)
+    enableCraftShowcase(craftChoices);

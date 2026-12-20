@@ -1,5 +1,11 @@
 # Publicação
 
+## Cloudflare Pages
+
+O domínio `wasd.lat` usa o projeto `wasd-studio` no Cloudflare Pages. Rode `npm run verify` e use `dist/` como base da implantação. O build gera `_headers` e `_redirects` junto com as páginas PT/EN.
+
+Para publicar também os editores no mesmo domínio, compile os sete estúdios com `--base=./` e inclua cada saída em `dist/wasdcraft/<estúdio>/`. O HTML de cada editor precisa apontar para a base `/wasdcraft/` da suíte e carregar o mesmo `poppy-support.js` da página inicial. Teste a prévia de Pages antes de enviar a pasta completa para produção.
+
 ## Base observada
 
 - Repositório oficial: `wasdst/wasd-studio`.
