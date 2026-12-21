@@ -29,6 +29,7 @@ Na entrada e a cada mudança de estúdio, a prévia passa por uma montagem em fa
 | `public/fonts/manrope-latin-wght-normal.woff2` | Corpo e controles (OFL) |
 | `public/fonts/barlow-condensed-latin-800.woff2` | Títulos da vitrine (OFL) |
 | `public/favicon.svg` | Marca WASD |
+| `public/share.jpg` | Imagem de compartilhamento (1200 × 630) |
 | `public/craft/logos/` | Ícones dos estúdios |
 | `public/craft/previews/` | Exemplos renderizados pelos editores |
 

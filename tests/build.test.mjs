@@ -45,6 +45,10 @@ test('The site root forwards to the English home', async () => {
     assert.ok(html.includes('href="/en/"'));
     assert.match(html, /<meta property="og:title" content="[^"]+ · WASD">/);
     assert.match(html, /<meta property="og:description" content="[^"]+">/);
+    for (const route of ['index.html', 'en/index.html', 'pt-BR/index.html']) {
+        assert.ok((await readFile(`dist/${route}`, 'utf8')).includes('<meta property="og:image" content="https://wasd.lat/share.jpg">'), route);
+    }
+    assert.ok((await stat('dist/share.jpg')).size < 300_000, 'Chat apps skip heavy share images');
 });
 test('Both home pages feature WASDcraft first and keep the other project links', async () => {
     const studios = JSON.parse(await readFile('public/craft/studios.json', 'utf8'));
