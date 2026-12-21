@@ -9,7 +9,7 @@ export const copy = {
         intro: 'I build software, creative tools and games with a point of view. Welcome to my little corner of the internet.',
         metaIndependent: 'Independent by design', metaPlatforms: 'Desktop & web', metaOpen: 'Open source',
         craftTagline: 'Generate and customize procedural 3D assets.',
-        craftBrowse: 'Choose a studio', craftEdit: 'Open editor', otherProjects: 'Other projects',
+        craftBrowse: 'Choose a studio', craftEdit: 'Open editor', craftSuite: 'Open the full suite', otherProjects: 'Other projects',
         craftStudios: {
             buildings: { name: 'Buildings', description: 'Assemble modular buildings, from the façade to the roof.', alt: 'A modular tavern with a blue roof, a balcony and a stone terrace.' },
             characters: { name: 'Characters', description: 'Generate human characters and customize their proportions and appearance.', alt: 'A character in a blue shirt and jeans, standing in an A-pose with both hands visible.' },
@@ -40,7 +40,7 @@ export const copy = {
         intro: 'Crio software, ferramentas criativas e jogos com identidade própria. Bem-vindo ao meu cantinho da internet.',
         metaIndependent: 'Independente por design', metaPlatforms: 'Desktop & web', metaOpen: 'Código aberto',
         craftTagline: 'Gere e personalize assets 3D procedurais.',
-        craftBrowse: 'Escolha um estúdio', craftEdit: 'Abrir editor', otherProjects: 'Outros projetos',
+        craftBrowse: 'Escolha um estúdio', craftEdit: 'Abrir editor', craftSuite: 'Abrir a suíte completa', otherProjects: 'Outros projetos',
         craftStudios: {
             buildings: { name: 'Edifícios', description: 'Monte edifícios modulares, da fachada ao telhado.', alt: 'Taverna modular com telhado azul, varanda e terraço de pedra.' },
             characters: { name: 'Personagens', description: 'Gere personagens humanos e personalize suas proporções e aparência.', alt: 'Personagem de camiseta azul e jeans, em pose A com as mãos visíveis.' },

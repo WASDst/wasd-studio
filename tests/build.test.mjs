@@ -52,7 +52,7 @@ test('Both home pages feature WASDcraft first and keep the other project links',
         assert.ok(html.includes(locale === 'pt-BR'
             ? 'Gere e personalize assets 3D procedurais.'
             : 'Generate and customize procedural 3D assets.'));
-        assert.ok(html.includes('href="/wasdcraft/"'));
+        assert.match(html, /<a class="craft-suite" href="\/wasdcraft\/">/);
         assert.ok(html.includes('<script src="/wasdcraft/poppy-support.js" defer></script>'));
         assert.equal((html.match(/data-poppy-trigger/g) || []).length, 1);
         assert.ok(html.indexOf('id="craft-title"') < html.indexOf('id="work"'));

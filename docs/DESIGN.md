@@ -7,6 +7,8 @@ A home da WASD abre com o WASDcraft. O título e a promessa curta apresentam a s
 - Abertura editorial clara, navegação em carvão e uma superfície verde elétrico que reúne a descrição e a ação do estúdio selecionado. Os tokens `--craft-*` concentram as cores da vitrine.
 - Barlow Condensed local nos títulos da vitrine, Manrope nos controles e textos, e marca WASD no cabeçalho. Cada estúdio tem ícone e cor próprios dentro da mesma grade.
 - Cada imagem mostra um modelo gerado localmente com o motor do seu estúdio e renderizado a 1152 × 720 em WebP. O Retrô abre a vitrine com um mago e sua malha. O seletor fica ao lado da mídia em telas largas e acima dela em telas compactas.
+- O botão **Abrir a suíte completa** fica ao lado do título e leva a `/wasdcraft/`. Dentro dos editores, o seletor de estúdios traz o link **Ver toda a suíte**.
+- Cabeçalho em carvão, cantos retos e títulos em Barlow Condensed valem para todas as páginas do site.
 - **Projetos** leva à vitrine da home. O catálogo com endereço próprio também dá acesso à suíte e aos sete editores. O registro `listedProjects` governa as listas, os filtros e a busca interna.
 - A inspiração vem do *Graphic Realism*, especialmente do contraste entre superfícies de leitura, cor funcional e imagens que demonstram o assunto. [Kurppa Hosk, caso Bungie](https://www.kurppahosk.com/work/bungie) · [karakter, Graphic Realism](https://karakter.artstation.com/projects/BaoXOm)
 

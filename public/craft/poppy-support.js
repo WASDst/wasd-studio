@@ -73,23 +73,23 @@ const COPY = {
     eyebrow: 'Campanha solidária · Leishmaniose',
     title: 'Contribua para a continuidade do tratamento da Poppy',
     story: [
-      'A Poppy foi resgatada ainda filhote. Desde pequena, ela passou por complicações graves, chegou perto de morrer e precisou ser internada várias vezes. Ela sempre lutou muito para se recuperar. Hoje está em tratamento contra a leishmaniose, vem sofrendo com sangramentos e precisa de uma transfusão. Conseguir a bolsa de sangue é a prioridade agora.',
-      'Sou o Raillen, tutor da Poppy. Estou desempregado há alguns meses e, desde que fiquei sem renda fixa, tive dificuldade para manter meu tratamento contra depressão e TDAH e o dela contra leishmaniose também. Por enquanto estou em apenas pequenos freelances.',
-      'A Poppy, as irmãs dela e meus gatos são minha família. Eles estiveram comigo nos momentos mais difíceis, e agora quero garantir que ela continue recebendo o cuidado de que precisa. Cada contribuição aproxima a Poppy da transfusão e permite dar continuidade aos cuidados. Obrigado de coração a quem puder contribuir ou compartilhar a campanha.',
+      'Resgatada ainda filhote, a Poppy passou por complicações graves e várias internações. Quase morreu, mas sempre lutou para se recuperar. Hoje ela trata a leishmaniose, tem sangramentos e precisa de uma transfusão. A bolsa de sangue é a prioridade agora.',
+      'Sou o Raillen, tutor dela. Estou desempregado há alguns meses, apenas com pequenos freelances. Sem renda fixa, ficou difícil manter o meu tratamento contra depressão e TDAH e o dela contra leishmaniose.',
+      'A Poppy, as irmãs dela e meus gatos são minha família e estiveram comigo nos momentos mais difíceis. Cada contribuição ajuda na transfusão e na continuidade dos cuidados. Obrigado de coração a quem contribuir ou compartilhar.',
     ],
-    costsHeading: 'Custos do tratamento',
+    costsHeading: 'Custos aproximados',
     costs: [
-      'Bolsa de sangue — cerca de R$ 900',
-      'Consultas e exames de rotina — cerca de R$ 700',
-      'Alopurinol 300 mg — cerca de R$ 28 por caixa com 30 comprimidos (preço de referência)',
-      'Ácido tranexâmico 300 mg — cerca de R$ 50',
+      { value: 'R$ 900', label: 'Bolsa de sangue', detail: 'Prioridade' },
+      { value: 'R$ 700', label: 'Consultas e exames', detail: 'Rotina' },
+      { value: 'R$ 28', label: 'Alopurinol 300 mg', detail: '30 comprimidos, preço de referência' },
+      { value: 'R$ 50', label: 'Ácido tranexâmico 300 mg', detail: '' },
     ],
-    hire: 'Se você quiser me contratar, faço trabalhos de design, marketing e suporte de TI.',
-    pixHeading: 'Contribuir via PIX (Brasil)',
+    hire: 'Quer me contratar? Faço design, marketing e suporte de TI.',
+    pixHeading: 'Contribua via PIX',
     pixQrAlt: 'QR Code PIX para contribuir com o tratamento da Poppy',
     copyCode: 'Copiar PIX Copia e Cola',
     copied: 'Copiado!',
-    coffeeCta: 'Contribuir no Buy Me a Coffee',
+    coffeeCta: 'Buy Me a Coffee',
     intlNote: 'Fora do Brasil ou prefere cartão?',
     hideLabel: 'Não mostrar automaticamente',
     sensitiveWarn: 'Imagem forte (sangue)',
@@ -105,23 +105,23 @@ const COPY = {
     eyebrow: 'Fundraiser · Leishmaniasis',
     title: 'Support Poppy’s ongoing treatment',
     story: [
-      'Poppy was rescued as a puppy. She had serious complications from an early age, nearly died, and spent time in the hospital more than once. She has fought hard to recover. She is now being treated for leishmaniasis, has been bleeding, and needs a transfusion. Getting a bag of blood is the immediate priority.',
-      'I’m Raillen, Poppy’s guardian. I’ve been out of work for several months. Without a steady income, I’ve struggled to keep up with my treatment for depression and ADHD and with Poppy’s treatment for leishmaniasis. For now, I’m getting by on small freelance jobs.',
-      'Poppy, her sisters, and my cats are my family. They were there for me through the hardest times, and now I want to make sure she can keep getting the care she needs. Every contribution brings Poppy closer to her transfusion and helps keep her treatment going. Thank you to everyone who can contribute or share the campaign.',
+      'Rescued as a puppy, Poppy has been through serious complications and several hospital stays. She nearly died, but always fought to recover. She is now being treated for leishmaniasis, has been bleeding, and needs a transfusion. A bag of blood is the priority right now.',
+      'I’m Raillen, her guardian. I’ve been out of work for several months, with only small freelance jobs. Without a steady income, it’s been hard to keep up my treatment for depression and ADHD and hers for leishmaniasis.',
+      'Poppy, her sisters, and my cats are my family, and they were there for me through the hardest times. Every contribution helps with the transfusion and her ongoing care. Heartfelt thanks to everyone who contributes or shares.',
     ],
-    costsHeading: 'Treatment costs',
+    costsHeading: 'Approximate costs',
     costs: [
-      'Bag of blood — around R$ 900',
-      'Routine vet visits and tests — around R$ 700',
-      'Allopurinol 300 mg — around R$ 28 per box of 30 tablets (reference price)',
-      'Tranexamic acid 300 mg — around R$ 50',
+      { value: 'R$ 900', label: 'Bag of blood', detail: 'Priority' },
+      { value: 'R$ 700', label: 'Vet visits and tests', detail: 'Routine' },
+      { value: 'R$ 28', label: 'Allopurinol 300 mg', detail: '30 tablets, reference price' },
+      { value: 'R$ 50', label: 'Tranexamic acid 300 mg', detail: '' },
     ],
-    hire: 'If you’d like to hire me, I’m available for design, marketing, and IT support work.',
+    hire: 'Want to hire me? I do design, marketing, and IT support.',
     pixHeading: 'In Brazil? Contribute via PIX',
     pixQrAlt: 'PIX QR code to contribute to Poppy’s treatment',
     copyCode: 'Copy PIX code',
     copied: 'Copied!',
-    coffeeCta: 'Contribute on Buy Me a Coffee',
+    coffeeCta: 'Buy Me a Coffee',
     intlNote: 'Fastest option worldwide (card / PayPal)',
     hideLabel: "Don't show automatically",
     sensitiveWarn: 'Sensitive image (blood)',
@@ -194,131 +194,93 @@ async function copyText(text        )                   {
 
 const DIALOG_STYLES = `
   :host {
-    --poppy-accent: #be123c;
-    --poppy-accent-hover: #9f1239;
-    --poppy-tint: color-mix(in srgb, #be123c 10%, var(--wasdcraft-surface, #ffffff));
-    --poppy-surface: var(--wasdcraft-surface, #ffffff);
-    --poppy-panel: var(--wasdcraft-panel, #f6f8fb);
-    --poppy-field: var(--wasdcraft-field, #f8fafc);
-    --poppy-line: var(--wasdcraft-line, #dce4ec);
-    --poppy-ink: var(--wasdcraft-ink, #17212b);
-    --poppy-muted: var(--wasdcraft-muted, #53667a);
-    --poppy-font: var(--wasdcraft-font, "Plus Jakarta Sans", system-ui, sans-serif);
+    --poppy-signal: #d6fb5a;
+    --poppy-charcoal: #171b18;
+    --poppy-paper: #f1f1e7;
+    --poppy-surface: var(--wasdcraft-surface, #f5f4ee);
+    --poppy-panel: var(--wasdcraft-panel, #eeeee5);
+    --poppy-line: var(--wasdcraft-line, #c7cbbe);
+    --poppy-frame: var(--wasdcraft-frame, #171b18);
+    --poppy-ink: var(--wasdcraft-ink, #171b18);
+    --poppy-muted: var(--wasdcraft-muted, #4f5549);
+    --poppy-font: var(--wasdcraft-font, 'Manrope Variable', Manrope, system-ui, sans-serif);
+    --poppy-display: var(--wasdcraft-display, 'Barlow Condensed', 'Arial Narrow', sans-serif);
     color-scheme: light;
     font-family: var(--poppy-font);
   }
   :host-context(.dark),
   :host-context([data-theme="dark"]),
   :host-context([data-theme="escuro"]) {
-    --poppy-accent: #fb7185;
-    --poppy-accent-hover: #fda4af;
-    --poppy-tint: color-mix(in srgb, #fb7185 16%, var(--wasdcraft-surface, #151b26));
     color-scheme: dark;
   }
   *, *::before, *::after { box-sizing: border-box; }
   dialog {
     padding: 0;
-    border: 1px solid var(--poppy-line);
-    border-radius: 16px;
+    border: 1px solid var(--poppy-frame);
+    border-radius: 0;
     background: var(--poppy-surface);
     color: var(--poppy-ink);
-    inline-size: min(920px, calc(100vw - 24px));
+    inline-size: min(980px, calc(100vw - 24px));
     max-block-size: calc(100dvh - 24px);
     overflow: hidden;
-    box-shadow: 0 24px 64px -20px rgb(15 23 42 / 42%);
-    font: 400 13px/1.5 var(--poppy-font);
+    font: 400 14px/1.5 var(--poppy-font);
   }
   @keyframes poppy-fade-in {
     from { opacity: 0; }
     to { opacity: 1; }
   }
   @keyframes poppy-enter {
-    from { opacity: 0; transform: translateY(14px) scale(0.97); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
+    from { opacity: 0; clip-path: inset(0 0 100% 0); }
+    to { opacity: 1; clip-path: inset(0); }
   }
   dialog[open] {
     display: flex;
     flex-direction: column;
     animation: poppy-enter 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
-  dialog::backdrop {
-    background: var(--wasdcraft-backdrop, rgb(15 23 42 / 58%));
-    backdrop-filter: blur(3px);
-  }
-  dialog[open]::backdrop {
-    animation: poppy-fade-in 240ms ease-out both;
-  }
+  dialog::backdrop { background: var(--wasdcraft-backdrop, rgb(23 27 24 / 62%)); }
+  dialog[open]::backdrop { animation: poppy-fade-in 240ms ease-out both; }
   @media (prefers-reduced-motion: reduce) {
     dialog[open],
-    dialog[open]::backdrop {
-      animation: none;
-    }
+    dialog[open]::backdrop { animation: none; }
   }
   .top {
     display: flex;
-    align-items: center;
+    align-items: stretch;
     justify-content: space-between;
-    gap: 12px;
-    padding: 10px 14px;
-    border-block-end: 1px solid var(--poppy-line);
-    background: var(--poppy-panel);
+    min-block-size: 44px;
+    background: var(--poppy-charcoal);
+    color: var(--poppy-paper);
     flex-shrink: 0;
   }
   .eyebrow {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     min-inline-size: 0;
-    color: var(--poppy-accent);
+    padding-inline: 16px;
     font-size: 12px;
     font-weight: 700;
-    letter-spacing: 0.02em;
   }
-  .top-actions {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    flex-shrink: 0;
-  }
-  .lang-switch {
-    display: inline-flex;
-    flex-shrink: 0;
-    padding: 2px;
-    border: 1px solid var(--poppy-line);
-    border-radius: 8px;
-    background: var(--poppy-surface);
-  }
-  .lang-switch button {
-    min-block-size: 26px;
-    padding-inline: 8px;
+  .eyebrow svg { flex: none; color: #ffa3ad; }
+  .top-actions, .lang-switch { display: flex; flex-shrink: 0; }
+  .top button {
+    min-inline-size: 44px;
+    padding: 0 12px;
     border: 0;
-    border-radius: 6px;
+    border-inline-start: 1px solid #394038;
     background: transparent;
-    color: var(--poppy-muted);
-    font: 700 11px/1 var(--poppy-font);
+    color: inherit;
+    font: 700 12px/1 var(--poppy-font);
     white-space: nowrap;
     cursor: pointer;
   }
-  .lang-switch button[aria-pressed="true"] {
-    background: var(--poppy-tint);
-    color: var(--poppy-accent);
-  }
-  .icon-close {
-    display: inline-grid;
-    place-items: center;
-    inline-size: 30px;
-    block-size: 30px;
-    padding: 0;
-    border: 1px solid var(--poppy-line);
-    border-radius: 8px;
-    background: var(--poppy-surface);
-    color: var(--poppy-ink);
-    cursor: pointer;
-  }
-  .icon-close:hover { background: var(--wasdcraft-hover, #edf2f7); }
+  .top button:hover { background: #2c332d; }
+  .lang-switch button[aria-pressed="true"] { background: var(--poppy-signal); color: var(--poppy-charcoal); }
+  .icon-close { display: grid; place-items: center; }
   .body {
     display: grid;
-    grid-template-columns: minmax(0, 268px) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
     min-block-size: 0;
     flex: 1;
     overflow: auto;
@@ -326,18 +288,14 @@ const DIALOG_STYLES = `
   .media-col {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    padding: 12px;
-    border-inline-end: 1px solid var(--poppy-line);
-    background: var(--poppy-panel);
+    border-inline-end: 1px solid var(--poppy-frame);
+    background: var(--poppy-charcoal);
   }
   .photo-frame {
     position: relative;
     margin: 0;
     overflow: hidden;
-    border: 1px solid var(--poppy-line);
-    border-radius: 10px;
-    background: #0f172a;
+    background: var(--poppy-charcoal);
     aspect-ratio: 4 / 3;
   }
   .photo-open {
@@ -349,21 +307,7 @@ const DIALOG_STYLES = `
     background: none;
     cursor: zoom-in;
   }
-  .photo-open:focus-visible { outline-offset: -4px; }
-  dialog.photo-zoom {
-    inline-size: fit-content;
-    max-inline-size: calc(100vw - 24px);
-    max-block-size: calc(100dvh - 24px);
-    padding: 10px;
-  }
-  dialog.photo-zoom img {
-    display: block;
-    inline-size: min(720px, calc(100vw - 48px));
-    max-block-size: 75dvh;
-    object-fit: contain;
-  }
-  .photo-zoom button { margin-block-end: 8px; }
-  .photo-frame img {
+  .photo-frame img, .thumbs img {
     display: block;
     inline-size: 100%;
     block-size: 100%;
@@ -374,150 +318,132 @@ const DIALOG_STYLES = `
     filter: blur(14px);
     transform: scale(1.12);
   }
+  dialog.photo-zoom {
+    inline-size: fit-content;
+    max-inline-size: calc(100vw - 24px);
+    padding: 10px;
+  }
+  dialog.photo-zoom img {
+    display: block;
+    inline-size: min(720px, calc(100vw - 48px));
+    max-block-size: 75dvh;
+    object-fit: contain;
+  }
+  .photo-zoom button { margin-block-end: 8px; }
   .sensitive-cover {
     position: absolute;
     inset: 0;
     display: grid;
     align-content: center;
     justify-items: center;
-    gap: 8px;
+    gap: 10px;
     padding: 12px;
-    background: rgb(15 23 42 / 58%);
-    color: #ffffff;
+    background: rgb(23 27 24 / 72%);
+    color: var(--poppy-paper);
     text-align: center;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 700;
   }
   .sensitive-cover[hidden] { display: none; }
   .sensitive-cover button {
-    padding: 6px 12px;
-    border: 1px solid rgb(255 255 255 / 45%);
-    border-radius: 8px;
-    background: rgb(15 23 42 / 82%);
-    color: #ffffff;
-    font: 650 12px/1.2 var(--poppy-font);
+    min-block-size: 36px;
+    padding: 6px 14px;
+    border: 1px solid var(--poppy-paper);
+    background: var(--poppy-charcoal);
+    color: var(--poppy-paper);
+    font: 700 12px/1.2 var(--poppy-font);
     cursor: pointer;
   }
-  .sensitive-cover button:hover { background: rgb(15 23 42 / 95%); }
+  .sensitive-cover button:hover { background: #2c332d; }
   .thumbs {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 5px;
+    border-block: 1px solid #394038;
   }
   .thumbs button {
+    position: relative;
     padding: 0;
     overflow: hidden;
-    border: 2px solid transparent;
-    border-radius: 6px;
-    background: transparent;
+    border: 0;
+    background: var(--poppy-charcoal);
     aspect-ratio: 4 / 3;
     cursor: pointer;
-    opacity: 0.72;
   }
-  .thumbs button[aria-pressed="true"] {
-    border-color: var(--poppy-accent);
-    opacity: 1;
+  .thumbs button + button { border-inline-start: 1px solid #394038; }
+  .thumbs button img { opacity: 0.62; }
+  .thumbs button:hover img, .thumbs button[aria-pressed="true"] img { opacity: 1; }
+  .thumbs button[aria-pressed="true"]::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    block-size: 5px;
+    background: var(--poppy-signal);
   }
-  .thumbs img {
-    display: block;
-    inline-size: 100%;
-    block-size: 100%;
-    object-fit: cover;
-  }
-  .donate-box {
-    display: grid;
-    gap: 6px;
-    padding: 10px;
-    border: 1px solid var(--poppy-line);
-    border-radius: 10px;
-    background: var(--poppy-surface);
-  }
+  .media-col > :last-child { flex: 1; background: var(--poppy-signal); color: var(--poppy-charcoal); }
+  .donate-box { display: grid; gap: 10px; padding: 16px; }
   .donate-box h3 {
     margin: 0;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--poppy-ink);
+    font: 800 26px/1 var(--poppy-display);
+    text-transform: uppercase;
   }
-  .qr-wrap {
-    display: grid;
-    place-items: center;
-    padding: 6px;
-    border: 1px solid #dce4ec;
-    border-radius: 8px;
-    background: #ffffff;
-  }
-  .qr-wrap svg {
-    display: block;
-    inline-size: 128px;
-    block-size: 128px;
-  }
+  .pix { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 12px; align-items: end; }
+  .qr-wrap { padding: 6px; background: #ffffff; }
+  .qr-wrap svg { display: block; inline-size: 104px; block-size: 104px; }
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
+    gap: 8px;
     inline-size: 100%;
-    min-block-size: 32px;
-    padding: 6px 12px;
-    border: 1px solid var(--poppy-line);
-    border-radius: 8px;
-    background: var(--poppy-field);
-    color: var(--poppy-ink);
-    font: 650 12px/1.2 var(--poppy-font);
+    min-block-size: 40px;
+    padding: 8px 12px;
+    border: 1px solid currentColor;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font: 800 13px/1.2 var(--poppy-font);
     text-decoration: none;
     cursor: pointer;
   }
-  .btn:hover { background: var(--wasdcraft-hover, #edf2f7); }
-  .btn-primary {
-    border-color: transparent;
-    background: #be123c;
-    color: #ffffff;
-  }
-  .btn-primary:hover { background: #9f1239; color: #ffffff; }
-  .btn-coffee {
-    border-color: transparent;
-    background: #ffdd00;
-    color: #17212b;
-  }
-  .btn-coffee:hover { background: #f2cf00; color: #17212b; }
-  details.pix-fold summary {
-    cursor: pointer;
-    color: var(--poppy-muted);
-    font-size: 12px;
-    font-weight: 600;
-    padding-block: 4px;
-  }
+  .btn:hover { background: rgb(23 27 24 / 10%); }
+  .btn-primary { border-color: var(--poppy-charcoal); background: var(--poppy-charcoal); color: var(--poppy-paper); }
+  .btn-primary:hover { background: #2c332d; }
+  .note { margin: 0; font-size: 12px; font-weight: 600; }
+  details.pix-fold summary { cursor: pointer; font-size: 13px; font-weight: 700; padding-block: 4px; }
   details.pix-fold[open] summary { margin-block-end: 8px; }
-  .story-col ul { padding-inline-start: 1.25rem; margin-block: 0.375rem 1rem; }
-  .story-col li + li { margin-block-start: 0.375rem; }
-  .story-col a { color: inherit; text-decoration: underline; }
-  .story-col {
-    padding: 16px 20px;
-    overflow: auto;
-  }
+  .story-col { padding: 24px 28px; overflow: auto; }
   .story-col h2 {
-    margin: 0 0 10px;
-    color: var(--poppy-ink);
-    font-size: clamp(16px, 1.8vw, 19px);
-    font-weight: 800;
-    line-height: 1.25;
-    letter-spacing: -0.02em;
+    margin: 0 0 14px;
+    max-inline-size: 17ch;
+    font: 800 clamp(32px, 4.4vw, 46px)/0.94 var(--poppy-display);
+    text-transform: uppercase;
+    text-wrap: balance;
   }
-  .story-col p {
-    margin: 0 0 9px;
-    color: var(--poppy-ink);
-    font-size: 13px;
-    line-height: 1.5;
+  .story-col p { margin: 0 0 10px; }
+  .story-col h3 { margin: 18px 0 8px; font-size: 14px; font-weight: 800; }
+  .costs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 0 0 16px;
+    padding: 0;
+    border: 1px solid var(--poppy-frame);
+    list-style: none;
   }
-  .story-col p:last-child { margin-block-end: 0; }
+  .costs li { display: grid; align-content: start; gap: 3px; padding: 10px; }
+  .costs li + li { border-inline-start: 1px solid var(--poppy-frame); }
+  .costs li:first-child { background: var(--poppy-signal); color: var(--poppy-charcoal); }
+  .costs strong { font: 800 28px/1 var(--poppy-display); white-space: nowrap; }
+  .costs span { font-size: 12px; font-weight: 700; line-height: 1.3; }
+  .costs small { font-size: 11px; line-height: 1.3; }
+  .story-col .hire { margin-block-end: 6px; font-weight: 700; }
+  .story-col .contact { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; }
+  .contact a { color: inherit; font-weight: 700; text-underline-offset: 3px; }
   .foot {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
+    align-items: stretch;
     justify-content: space-between;
-    gap: 12px;
-    padding: 8px 14px;
-    border-block-start: 1px solid var(--poppy-line);
+    min-block-size: 44px;
+    border-block-start: 1px solid var(--poppy-frame);
     background: var(--poppy-panel);
     flex-shrink: 0;
   }
@@ -525,34 +451,31 @@ const DIALOG_STYLES = `
     display: inline-flex;
     align-items: center;
     gap: 8px;
+    padding-inline: 16px;
     color: var(--poppy-muted);
-    font-size: 12px;
+    font-size: 13px;
     cursor: pointer;
   }
-  .hide-check input {
-    inline-size: 15px;
-    block-size: 15px;
-    accent-color: var(--poppy-accent);
-  }
+  .hide-check input { inline-size: 16px; block-size: 16px; accent-color: var(--poppy-ink); }
   .foot .btn-close {
     inline-size: auto;
-    min-inline-size: 88px;
+    min-inline-size: 120px;
+    border: 0;
+    border-inline-start: 1px solid var(--poppy-frame);
   }
-  .note {
-    margin: 0;
-    color: var(--poppy-muted);
-    font-size: 11px;
-    text-align: center;
-  }
-  :focus-visible {
-    outline: 2px solid var(--poppy-accent);
-    outline-offset: 2px;
-  }
-  @media (max-width: 720px) {
-    .body { grid-template-columns: 1fr; }
-    .media-col { border-inline-end: 0; border-block-end: 1px solid var(--poppy-line); }
-    .qr-wrap svg { inline-size: 132px; block-size: 132px; }
-    .story-col { padding: 14px 16px; overflow: visible; }
+  .foot .btn-close:hover { background: var(--wasdcraft-hover, #e2e5d6); }
+  :focus-visible { outline: 3px solid var(--poppy-ink); outline-offset: -3px; }
+  .top :focus-visible, .photo-open:focus-visible, .thumbs :focus-visible, .sensitive-cover :focus-visible { outline-color: var(--poppy-signal); }
+  .top [aria-pressed="true"]:focus-visible, .donate-box :focus-visible { outline-color: var(--poppy-charcoal); }
+  .donate-box :focus-visible { outline-offset: 2px; }
+  @media (max-width: 760px) {
+    .body { display: block; }
+    .media-col { border-inline-end: 0; border-block-end: 1px solid var(--poppy-frame); }
+    .photo-frame { aspect-ratio: 16 / 10; }
+    .story-col { padding: 20px 16px; overflow: visible; }
+    .costs { grid-template-columns: 1fr 1fr; }
+    .costs li:nth-child(3) { border-inline-start: 0; }
+    .costs li:nth-child(n + 3) { border-block-start: 1px solid var(--poppy-frame); }
   }
 `;
 
@@ -626,6 +549,7 @@ function ensurePoppyDialog()                  {
   zoomDialog.className = 'photo-zoom';
   const zoomClose = document.createElement('button');
   zoomClose.type = 'button';
+  zoomClose.className = 'btn';
   const zoomPhoto = document.createElement('img');
   zoomDialog.append(zoomClose, zoomPhoto);
   photoButton.addEventListener('click', () => {
@@ -688,8 +612,6 @@ function ensurePoppyDialog()                  {
   });
 
   const donateContainer = document.createElement('div');
-  donateContainer.style.display = 'grid';
-  donateContainer.style.gap = '0.625rem';
   mediaCol.append(photoFrame, thumbs, donateContainer);
 
   const storyCol = document.createElement('div');
@@ -697,17 +619,20 @@ function ensurePoppyDialog()                  {
   const titleEl = document.createElement('h2');
   titleEl.id = 'poppy-title';
   const story = document.createElement('div');
+  story.className = 'story';
   const costsHeading = document.createElement('h3');
   const costs = document.createElement('ul');
+  costs.className = 'costs';
   const hire = document.createElement('p');
+  hire.className = 'hire';
   const contactLinks = document.createElement('p');
+  contactLinks.className = 'contact';
   const profiles = [
     ['LinkedIn', 'https://www.linkedin.com/in/raillen/'],
     ['Instagram @raillen.me', 'https://www.instagram.com/raillen.me/'],
     ['raillen.com', 'https://raillen.com/'],
   ]         ;
   for (const [label, url] of profiles) {
-    if (contactLinks.childNodes.length) contactLinks.append(' · ');
     const link = document.createElement('a');
     link.href = url;
     link.textContent = label;
@@ -775,8 +700,7 @@ function ensurePoppyDialog()                  {
 
   function buildPixBlock(copy                              )              {
     const wrap = document.createElement('div');
-    wrap.style.display = 'grid';
-    wrap.style.gap = '0.5rem';
+    wrap.className = 'pix';
 
     const qrWrap = document.createElement('div');
     qrWrap.className = 'qr-wrap';
@@ -799,7 +723,7 @@ function ensurePoppyDialog()                  {
     link.href = BUY_ME_A_COFFEE_URL;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
-    link.className = primary ? 'btn btn-coffee' : 'btn';
+    link.className = primary ? 'btn btn-primary' : 'btn';
     link.innerHTML = `${COFFEE_SVG}<span>${copy.coffeeCta}</span>`;
     return link;
   }
@@ -818,9 +742,14 @@ function ensurePoppyDialog()                  {
       return paragraph;
     }));
     costsHeading.textContent = copy.costsHeading;
-    costs.replaceChildren(...copy.costs.map((text) => {
+    costs.replaceChildren(...copy.costs.map(({ value, label, detail }) => {
       const item = document.createElement('li');
-      item.textContent = text;
+      for (const [tag, text] of [['strong', value], ['span', label], ['small', detail]]         ) {
+        if (!text) continue;
+        const line = document.createElement(tag);
+        line.textContent = text;
+        item.append(line);
+      }
       return item;
     }));
     hire.textContent = copy.hire;

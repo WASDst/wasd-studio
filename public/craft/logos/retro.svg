@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img">
   <title>WASDcraft Retro</title>
-  <rect width="32" height="32" rx="7" fill="#0f6858"/>
+  <rect width="32" height="32" fill="#0f6858"/>
   <path d="M5 6h14v10H5V6Zm4 14h6m-3-4v4M8 9h3v4H8m6-4h2m-2 4h2" transform="translate(4 4)" fill="none" stroke="white" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

@@ -18,7 +18,7 @@ export function nav(locale, path) {
     const alternate = locale === 'en' ? 'pt-BR' : 'en';
     const projectsTarget = path === '/' ? '#projects' : `/${locale}/#projects`;
     const contribution = path === '/' ? '<span data-poppy-trigger></span>' : '';
-    return `<a class="skip" href="#main">${e(c.skip)}</a><header class="header${path === '/' ? ' home-header' : ''}">${brand(locale)}<nav class="nav" aria-label="${e(c.primaryNav)}"><a class="nav-featured" href="/wasdcraft/">WASDcraft</a><a href="${projectsTarget}">${e(c.projects)}</a><a href="/${locale}/#studio">${e(c.studio)}</a><a href="https://github.com/wasdst">${e(c.openSource)} ${arrow}</a></nav><div class="header-actions">${contribution}<button class="icon-button command-trigger" data-open-command aria-label="${e(c.command)}"><span aria-hidden="true">⌕</span></button><a class="language" href="/${alternate}${path}" lang="${alternate}" aria-label="${e(c.language)}: ${alternate}">${locale === 'en' ? 'PT' : 'EN'}</a></div></header>`;
+    return `<a class="skip" href="#main">${e(c.skip)}</a><header class="header">${brand(locale)}<nav class="nav" aria-label="${e(c.primaryNav)}"><a class="nav-featured" href="/wasdcraft/">WASDcraft</a><a href="${projectsTarget}">${e(c.projects)}</a><a href="/${locale}/#studio">${e(c.studio)}</a><a href="https://github.com/wasdst">${e(c.openSource)} ${arrow}</a></nav><div class="header-actions">${contribution}<button class="icon-button command-trigger" data-open-command aria-label="${e(c.command)}"><span aria-hidden="true">⌕</span></button><a class="language" href="/${alternate}${path}" lang="${alternate}" aria-label="${e(c.language)}: ${alternate}">${locale === 'en' ? 'PT' : 'EN'}</a></div></header>`;
 }
 
 export function footer(locale, path) {
@@ -99,7 +99,10 @@ function craftShowcase(locale) {
     return `<section class="craft-hero" id="projects" aria-labelledby="craft-title">
         <div class="craft-masthead">
             <h1 id="craft-title">WASDcraft</h1>
-            <p>${e(c.craftTagline)}</p>
+            <div class="craft-intro">
+                <p>${e(c.craftTagline)}</p>
+                <a class="craft-suite" href="/wasdcraft/">${e(c.craftSuite)} ${arrow}</a>
+            </div>
         </div>
         <div class="craft-showcase" id="craft-studios">
             <div class="craft-selector">
