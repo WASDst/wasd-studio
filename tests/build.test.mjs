@@ -43,6 +43,8 @@ test('The site root forwards to the English home', async () => {
     const html = await readFile('dist/index.html', 'utf8');
     assert.ok(html.includes('http-equiv="refresh" content="0; url=/en/"'));
     assert.ok(html.includes('href="/en/"'));
+    assert.match(html, /<meta property="og:title" content="[^"]+ · WASD">/);
+    assert.match(html, /<meta property="og:description" content="[^"]+">/);
 });
 test('Both home pages feature WASDcraft first and keep the other project links', async () => {
     const studios = JSON.parse(await readFile('public/craft/studios.json', 'utf8'));

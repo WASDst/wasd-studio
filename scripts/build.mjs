@@ -42,7 +42,7 @@ const sitemapPaths = [];
 for (const locale of locales) {
     const c = t(locale);
     const pages = [
-        { path: '/', title: c.eyebrow, description: c.intro, content: home(locale) },
+        { path: '/', title: c.shareTitle, description: c.shareDescription, content: home(locale) },
         { path: '/projects/', title: c.projects, description: c.projectBody, content: explorer(locale) },
         ...projects.map(project => ({ path: `/projects/${project.slug}/`, title: project.name, description: project.description[locale], content: detail(project, locale), project }))
     ];
@@ -67,7 +67,10 @@ for (const [identifier, studio] of Object.entries(craftStudios)) {
     await writeFile(new URL('index.html', directory), `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${destination}"><title>${e(studio.name)} · WASDcraft</title><a href="${destination}">${e(studio.name)}</a></html>`);
 }
 const localeRedirect = `const languages = navigator.languages.length ? navigator.languages : [navigator.language];const portuguese = languages.some(language => /^pt(?:-|$)/i.test(language));location.replace('${base}/'+(portuguese?'pt-BR':'en')+'/');`;
-const rootRedirect = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href="${site}/en/"><link rel="alternate" hreflang="en" href="${site}/en/"><link rel="alternate" hreflang="pt-BR" href="${site}/pt-BR/"><title>WASD</title><script>${localeRedirect}</script><noscript><meta http-equiv="refresh" content="0; url=${base}/en/"></noscript></head><body><p><a href="${base}/en/">English</a> · <a href="${base}/pt-BR/">Português</a></p></body></html>`;
+// Link previews read this page without running the redirect script.
+const shareTitle = `${e(t('en').shareTitle)} · WASD`;
+const shareDescription = e(t('en').shareDescription);
+const rootRedirect = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href="${site}/en/"><link rel="alternate" hreflang="en" href="${site}/en/"><link rel="alternate" hreflang="pt-BR" href="${site}/pt-BR/"><title>${shareTitle}</title><meta name="description" content="${shareDescription}"><meta property="og:type" content="website"><meta property="og:title" content="${shareTitle}"><meta property="og:description" content="${shareDescription}"><meta property="og:url" content="${site}/"><meta property="og:site_name" content="WASD"><script>${localeRedirect}</script><noscript><meta http-equiv="refresh" content="0; url=${base}/en/"></noscript></head><body><p><a href="${base}/en/">English</a> · <a href="${base}/pt-BR/">Português</a></p></body></html>`;
 hashes.add(`'sha256-${createHash('sha256').update(localeRedirect).digest('base64')}'`);
 await writeFile(new URL('index.html', out), rootRedirect);
 await writeFile(new URL('robots.txt', out), `User-agent: *\nAllow: /\nDisallow: /en/404\nDisallow: /pt-BR/404\nSitemap: ${site}/sitemap.xml\n`);
